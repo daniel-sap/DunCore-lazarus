@@ -18,7 +18,7 @@
         </SyntaxOptions>
       </Parsing>
     </CompilerOptions>
-    <Files Count="58">
+    <Files Count="57">
       <Item1>
         <Filename Value="..\Source\CBL\AreaLogic.pas"/>
         <UnitName Value="AreaLogic"/>
@@ -244,13 +244,9 @@
         <UnitName Value="uValueConverter"/>
       </Item56>
       <Item57>
-        <Filename Value="..\Source\Collections\collections.pas"/>
-        <UnitName Value="Collections"/>
-      </Item57>
-      <Item58>
         <Filename Value="..\Source\Collections\SingleLinkedListN.pas"/>
         <UnitName Value="SingleLinkedListN"/>
-      </Item58>
+      </Item57>
     </Files>
     <RequiredPkgs Count="2">
       <Item1>

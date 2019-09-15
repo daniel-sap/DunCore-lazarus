@@ -20,8 +20,8 @@ uses
   LinkedListNConquerSort, ListQuickSort, OneElementSort, QuickSort, 
   SingleLinkedList2ConquerSort, Sort, StateMachine, DSBoolean, DSDate, 
   DSDouble, DSType, IntegerType, InterfaceObject, StringType, BitOperator, 
-  Cyrillic, IniHelper, VersionInfo, uValueConverter, Collections, 
-  SingleLinkedListN, LazarusPackageIntf;
+  Cyrillic, IniHelper, VersionInfo, uValueConverter, SingleLinkedListN, 
+  LazarusPackageIntf;
 
 implementation
 
