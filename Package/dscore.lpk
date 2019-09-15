@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="4">
+    <PathDelim Value="\"/>
+    <Name Value="DSCore"/>
+    <Type Value="RunAndDesignTime"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <PathDelim Value="\"/>
+      <SearchPaths>
+        <IncludeFiles Value="..\Source\Model;..\Source\Strings"/>
+        <OtherUnitFiles Value="..\Source\Binding;..\Source\Binding\VclControlBinding;..\Source\CBL;..\Source\Collections;..\Source\Graph;..\Source\Model;..\Source\Model\Logic;..\Source\Observer;..\Source\Sort;..\Source\StateMachine;..\Source\type;..\Source\Utils;..\Source\ValueConverter"/>
+        <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+      <Parsing>
+        <SyntaxOptions>
+          <SyntaxMode Value="DelphiUnicode"/>
+        </SyntaxOptions>
+      </Parsing>
+    </CompilerOptions>
+    <Files Count="58">
+      <Item1>
+        <Filename Value="..\Source\CBL\AreaLogic.pas"/>
+        <UnitName Value="AreaLogic"/>
+      </Item1>
+      <Item2>
+        <Filename Value="..\Source\CBL\ListAppender.pas"/>
+        <UnitName Value="ListAppender"/>
+      </Item2>
+      <Item3>
+        <Filename Value="..\Source\CBL\ListElementProperty.pas"/>
+        <UnitName Value="ListElementProperty"/>
+      </Item3>
+      <Item4>
+        <Filename Value="..\Source\CBL\ListObjectTypeListener.pas"/>
+        <UnitName Value="ListObjectTypeListener"/>
+      </Item4>
+      <Item5>
+        <Filename Value="..\Source\Collections\DoubleLinkedList.pas"/>
+        <UnitName Value="DoubleLinkedList"/>
+      </Item5>
+      <Item6>
+        <Filename Value="..\Source\Collections\DoubleLinkedListDataNode.pas"/>
+        <UnitName Value="DoubleLinkedListDataNode"/>
+      </Item6>
+      <Item7>
+        <Filename Value="..\Source\Collections\DoubleLinkedListDataNodeIntf.pas"/>
+        <UnitName Value="DoubleLinkedListDataNodeIntf"/>
+      </Item7>
+      <Item8>
+        <Filename Value="..\Source\Collections\DoubleLinkedListNode.pas"/>
+        <UnitName Value="DoubleLinkedListNode"/>
+      </Item8>
+      <Item9>
+        <Filename Value="..\Source\Collections\DoubleLinkedListNodeIntf.pas"/>
+        <UnitName Value="DoubleLinkedListNodeIntf"/>
+      </Item9>
+      <Item10>
+        <Filename Value="..\Source\Collections\DoubleMemoryStack.pas"/>
+        <UnitName Value="DoubleMemoryStack"/>
+      </Item10>
+      <Item11>
+        <Filename Value="..\Source\Collections\LinkedList.pas"/>
+        <UnitName Value="LinkedList"/>
+      </Item11>
+      <Item12>
+        <Filename Value="..\Source\Collections\LinkedListNode.pas"/>
+        <UnitName Value="LinkedListNode"/>
+      </Item12>
+      <Item13>
+        <Filename Value="..\Source\Collections\ObjectMap.pas"/>
+        <UnitName Value="ObjectMap"/>
+      </Item13>
+      <Item14>
+        <Filename Value="..\Source\Collections\SingleLinkedList.pas"/>
+        <UnitName Value="SingleLinkedList"/>
+      </Item14>
+      <Item15>
+        <Filename Value="..\Source\Collections\SingleLinkedList2.pas"/>
+        <UnitName Value="SingleLinkedList2"/>
+      </Item15>
+      <Item16>
+        <Filename Value="..\Source\Collections\SingleLinkedListDataNode.pas"/>
+        <UnitName Value="SingleLinkedListDataNode"/>
+      </Item16>
+      <Item17>
+        <Filename Value="..\Source\Collections\SingleLinkedListDataNodeIntf.pas"/>
+        <UnitName Value="SingleLinkedListDataNodeIntf"/>
+      </Item17>
+      <Item18>
+        <Filename Value="..\Source\Collections\SingleLinkedListNode.pas"/>
+        <UnitName Value="SingleLinkedListNode"/>
+      </Item18>
+      <Item19>
+        <Filename Value="..\Source\Collections\SingleLinkedListNodeIntf.pas"/>
+        <UnitName Value="SingleLinkedListNodeIntf"/>
+      </Item19>
+      <Item20>
+        <Filename Value="..\Source\Collections\SingleLinkedNode.pas"/>
+        <UnitName Value="SingleLinkedNode"/>
+      </Item20>
+      <Item21>
+        <Filename Value="..\Source\Graph\DSGraph.pas"/>
+        <UnitName Value="DSGraph"/>
+      </Item21>
+      <Item22>
+        <Filename Value="..\Source\Graph\GraphNode.pas"/>
+        <UnitName Value="GraphNode"/>
+      </Item22>
+      <Item23>
+        <Filename Value="..\Source\Model\DuplicatePropertyObject.pas"/>
+        <UnitName Value="DuplicatePropertyObject"/>
+      </Item23>
+      <Item24>
+        <Filename Value="..\Source\Model\ModelObjectList.pas"/>
+        <UnitName Value="ModelObjectList"/>
+      </Item24>
+      <Item25>
+        <Filename Value="..\Source\Model\PropertyObject.dcu"/>
+        <Type Value="Binary"/>
+      </Item25>
+      <Item26>
+        <Filename Value="..\Source\Model\PropertyObject.pas"/>
+        <UnitName Value="PropertyObject"/>
+      </Item26>
+      <Item27>
+        <Filename Value="..\Source\Model\Logic\DuplicateValue.pas"/>
+        <UnitName Value="DuplicateValue"/>
+      </Item27>
+      <Item28>
+        <Filename Value="..\Source\Model\Logic\Logic.pas"/>
+        <UnitName Value="Logic"/>
+      </Item28>
+      <Item29>
+        <Filename Value="..\Source\Model\Logic\MultiplyTwoValues.pas"/>
+        <UnitName Value="MultiplyTwoValues"/>
+      </Item29>
+      <Item30>
+        <Filename Value="..\Source\Model\Logic\SumTwoValues.pas"/>
+        <UnitName Value="SumTwoValues"/>
+      </Item30>
+      <Item31>
+        <Filename Value="..\Source\Observer\EventListener.pas"/>
+        <UnitName Value="EventListener"/>
+      </Item31>
+      <Item32>
+        <Filename Value="..\Source\Observer\ObserverIntf.pas"/>
+        <UnitName Value="ObserverIntf"/>
+      </Item32>
+      <Item33>
+        <Filename Value="..\Source\Observer\ObserverObjects.pas"/>
+        <UnitName Value="ObserverObjects"/>
+      </Item33>
+      <Item34>
+        <Filename Value="..\Source\Observer\uDouble.pas"/>
+        <UnitName Value="uDouble"/>
+      </Item34>
+      <Item35>
+        <Filename Value="..\Source\Sort\BubbleSort.pas"/>
+        <UnitName Value="BubbleSort"/>
+      </Item35>
+      <Item36>
+        <Filename Value="..\Source\Sort\LinkedListConquerSort.pas"/>
+        <UnitName Value="LinkedListConquerSort"/>
+      </Item36>
+      <Item37>
+        <Filename Value="..\Source\Sort\LinkedListNConquerSort.pas"/>
+        <UnitName Value="LinkedListNConquerSort"/>
+      </Item37>
+      <Item38>
+        <Filename Value="..\Source\Sort\ListQuickSort.pas"/>
+        <UnitName Value="ListQuickSort"/>
+      </Item38>
+      <Item39>
+        <Filename Value="..\Source\Sort\OneElementSort.pas"/>
+        <UnitName Value="OneElementSort"/>
+      </Item39>
+      <Item40>
+        <Filename Value="..\Source\Sort\QuickSort.pas"/>
+        <UnitName Value="QuickSort"/>
+      </Item40>
+      <Item41>
+        <Filename Value="..\Source\Sort\SingleLinkedList2ConquerSort.pas"/>
+        <UnitName Value="SingleLinkedList2ConquerSort"/>
+      </Item41>
+      <Item42>
+        <Filename Value="..\Source\Sort\Sort.pas"/>
+        <UnitName Value="Sort"/>
+      </Item42>
+      <Item43>
+        <Filename Value="..\Source\StateMachine\StateMachine.pas"/>
+        <UnitName Value="StateMachine"/>
+      </Item43>
+      <Item44>
+        <Filename Value="..\Source\Strings\MdTokens.pas"/>
+        <Type Value="Include"/>
+      </Item44>
+      <Item45>
+        <Filename Value="..\Source\type\DSBoolean.pas"/>
+        <UnitName Value="DSBoolean"/>
+      </Item45>
+      <Item46>
+        <Filename Value="..\Source\type\DSDate.pas"/>
+        <UnitName Value="DSDate"/>
+      </Item46>
+      <Item47>
+        <Filename Value="..\Source\type\DSDouble.pas"/>
+        <UnitName Value="DSDouble"/>
+      </Item47>
+      <Item48>
+        <Filename Value="..\Source\type\DSType.pas"/>
+        <UnitName Value="DSType"/>
+      </Item48>
+      <Item49>
+        <Filename Value="..\Source\type\IntegerType.pas"/>
+        <UnitName Value="IntegerType"/>
+      </Item49>
+      <Item50>
+        <Filename Value="..\Source\type\InterfaceObject.pas"/>
+        <UnitName Value="InterfaceObject"/>
+      </Item50>
+      <Item51>
+        <Filename Value="..\Source\type\StringType.pas"/>
+        <UnitName Value="StringType"/>
+      </Item51>
+      <Item52>
+        <Filename Value="..\Source\Utils\BitOperator.pas"/>
+        <UnitName Value="BitOperator"/>
+      </Item52>
+      <Item53>
+        <Filename Value="..\Source\Utils\Cyrillic.pas"/>
+        <UnitName Value="Cyrillic"/>
+      </Item53>
+      <Item54>
+        <Filename Value="..\Source\Utils\IniHelper.pas"/>
+        <UnitName Value="IniHelper"/>
+      </Item54>
+      <Item55>
+        <Filename Value="..\Source\Utils\VersionInfo.pas"/>
+        <UnitName Value="VersionInfo"/>
+      </Item55>
+      <Item56>
+        <Filename Value="..\Source\ValueConverter\uValueConverter.pas"/>
+        <UnitName Value="uValueConverter"/>
+      </Item56>
+      <Item57>
+        <Filename Value="..\Source\Collections\collections.pas"/>
+        <UnitName Value="Collections"/>
+      </Item57>
+      <Item58>
+        <Filename Value="..\Source\Collections\SingleLinkedListN.pas"/>
+        <UnitName Value="SingleLinkedListN"/>
+      </Item58>
+    </Files>
+    <RequiredPkgs Count="2">
+      <Item1>
+        <PackageName Value="sparta_generics"/>
+      </Item1>
+      <Item2>
+        <PackageName Value="FCL"/>
+      </Item2>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>
