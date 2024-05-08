@@ -3,8 +3,7 @@ unit SingleLinkedList2ConquerSort;
 interface
 
 uses
-  SingleLinkedList, Sort,
-  LinkedList, SingleLinkedNode, LinkedListNode,
+  SingleLinkedList, Sort, LinkedList, SingleLinkedNode, LinkedListNode,
   SingleLinkedListDataNode;
 
 type
@@ -62,15 +61,13 @@ begin
   fNode := aList.First;
   processFromNode();
   fNode := fCurrentDataNode.Data.Last.Next;
-  while (fNode <> nil) do
-  begin
+  while (fNode <> nil) do begin
     fCurrentDataNode := fCurrentDataNode.Next;
     processFromNode();
     fNode := fCurrentDataNode.Data.Last.Next;
   end;
 
-  while (fCurrentDataNode.Prev <> nil) do
-  begin
+  while (fCurrentDataNode.Prev <> nil) do begin
     fData1 := fCurrentDataNode.Prev.Data;
     fData2 := fCurrentDataNode.Data;
     mergeData();
@@ -140,8 +137,7 @@ begin
   node2 := fData2.First;
 
   fComparator.Compare(node1.Data, node2.Data);
-  if (fComparator.Result = 1) then
-  begin
+  if (fComparator.Result = 1) then begin
     fData1.First := node2;
     repeat
       if (node2 = fData2.Last) then begin
@@ -158,8 +154,7 @@ begin
     inc(movesCount);
   end;
 
-  while True do
-  begin
+  while True do begin
     repeat
       if (node1 = fData1.Last) then begin
         node1.Next := node2;

@@ -29,20 +29,21 @@ implementation
 
 procedure TSingleLinkedList<T>.add(Node: T);
 begin
-  if (Node = nil) then
+  if not Assigned(Node) then
     Exit;
 
-  if (fFirst = nil) then
-    fFirst := Node
-  else begin
+  if Assigned(fFirst) then begin
     Node.setNext(fFirst);
+    fFirst := Node;
+  end
+  else begin
     fFirst := Node;
   end;
 end;
 
 procedure TSingleLinkedList<T>.add(aNode: T; aPrev: T);
 begin
-  if (aPrev = nil) then begin
+  if not Assigned(aPrev) then begin
     add(aNode);
     Exit;
   end;
@@ -55,14 +56,14 @@ procedure TSingleLinkedList<T>.clear;
 var
   node, nextNode: ISingleLinkedListNode;
 begin
-  if (First = nil) then
+  if not Assigned(First) then
     exit;
 
   node := First;
   fFirst := nil;
-  while (node <> nil) do begin
+  while Assigned(node) do begin
     nextNode := node.getNext;
-    TObject(node).Free;
+//    node.Free();
     node := nextNode;
   end;
 end;
@@ -71,14 +72,14 @@ function TSingleLinkedList<T>.extractAfter(aNode: T): T;
 begin
   Result := T(aNode.getNext());
   aNode.setNext(Result.getNext());
-  if (Result <> nil) then
+  if Assigned(Result) then
     Result.setNext(nil);
 end;
 
 function TSingleLinkedList<T>.extractFirst: T;
 begin
   Result := First;
-  if (First <> nil) then
+  if Assigned(First) then
     fFirst := T(fFirst.getNext());
 end;
 
@@ -88,17 +89,15 @@ var
 begin
   Result := 0;
   node := First;
-  while (node <> nil) do
-  begin
+  while (node <> nil) do begin
     Result := Result + 1;
     node := node.getNext;
   end;
-
 end;
 
 function TSingleLinkedList<T>.isEmpty: Boolean;
 begin
-  Result := First = nil;
+  Result := not Assigned(First);
 end;
 
 // This method breaks the consistency of the list. Cause we don't know the

@@ -10,15 +10,15 @@ type
     procedure Compare(Value1, Value2: T); virtual; abstract;
   end;
 
-  TCompareSource = class
+  TCompareSource<T: class> = class
   public
-    function getItem(Index: Integer): TObject; virtual; abstract;
+    function getItem(Index: Integer): T; virtual; abstract;
     procedure exchange(i, j: Integer); virtual; abstract;
   end;
 
   TSort<T: class> = class
   public
-    source: TCompareSource;
+    source: TCompareSource<T>;
     procedure sort(L, R: Integer; comparator: TComparator<T>); virtual; abstract;
   end;
 

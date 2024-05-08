@@ -35,8 +35,7 @@ begin
         comparator.Compare(source.getItem(j), source.getItem(P));
       end;
 
-      if I <= J then
-      begin
+      if I <= J then begin
         if I <> J then
           source.exchange(i, j);
         if P = I then
@@ -47,6 +46,7 @@ begin
         Dec(J);
       end;
     until I > J;
+
     if L < j then
       sort(L, j, comparator);
     L := i;

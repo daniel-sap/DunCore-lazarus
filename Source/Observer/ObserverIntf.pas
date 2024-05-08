@@ -27,7 +27,7 @@ type
   //на всеки клас, имплементиращ ISubject интерфейса
   IObserver = interface(IInterface)
     //Метод-"събитие", което се (пред)извиква от Subject-а
-    procedure Notify(aChange: TSubjectChangeData);
+    procedure notify(aChange: TSubjectChangeData);
   end;
 
 {------------------------------------------------------------------------------}
@@ -49,13 +49,18 @@ type
     property SubscribedCount : integer read getSubscribedCount;
   end;
 
+  TObserverObject = class(TInterfaceObject, IObserver)
+  public
+    procedure notify(aChange: TSubjectChangeData); virtual; abstract;
+  end;
+
   // This event listener can subscribe and listen to an event and then call
   // a specific method
   TNotifyEventListener = class(TInterfaceObject, IObserver)
   private
     fOnNotify: TObserverNotifyEvent;
   public
-    procedure Notify(aChange: TSubjectChangeData); virtual;
+    procedure notify(aChange: TSubjectChangeData); virtual;
     property OnNotify: TObserverNotifyEvent read fOnNotify write fOnNotify;
   end;
 

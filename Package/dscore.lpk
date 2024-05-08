@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CONFIG>
-  <Package Version="4">
+  <Package Version="5">
     <PathDelim Value="\"/>
     <Name Value="DSCore"/>
     <Type Value="RunAndDesignTime"/>
@@ -9,16 +9,16 @@
       <PathDelim Value="\"/>
       <SearchPaths>
         <IncludeFiles Value="..\Source\Model;..\Source\Strings"/>
-        <OtherUnitFiles Value="..\Source\Binding;..\Source\Binding\VclControlBinding;..\Source\CBL;..\Source\Collections;..\Source\Graph;..\Source\Model;..\Source\Model\Logic;..\Source\Observer;..\Source\Sort;..\Source\StateMachine;..\Source\type;..\Source\Utils;..\Source\ValueConverter"/>
+        <OtherUnitFiles Value="..\Source\Binding;..\Source\Binding\VclControlBinding;..\Source\CBL;..\Source\Collections;..\Source\Graph;..\Source\Model;..\Source\Model\Logic;..\Source\Observer;..\Source\Sort;..\Source\StateMachine;..\Source\type;..\Source\Utils;..\Source\ValueConverter;..\Source\Strings"/>
         <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
       </SearchPaths>
       <Parsing>
         <SyntaxOptions>
-          <SyntaxMode Value="DelphiUnicode"/>
+          <SyntaxMode Value="Delphi"/>
         </SyntaxOptions>
       </Parsing>
     </CompilerOptions>
-    <Files Count="57">
+    <Files Count="60">
       <Item1>
         <Filename Value="..\Source\CBL\AreaLogic.pas"/>
         <UnitName Value="AreaLogic"/>
@@ -52,8 +52,8 @@
         <UnitName Value="DoubleLinkedListNode"/>
       </Item8>
       <Item9>
-        <Filename Value="..\Source\Collections\DoubleLinkedListNodeIntf.pas"/>
-        <UnitName Value="DoubleLinkedListNodeIntf"/>
+        <Filename Value="..\Source\Collections\doublelinkedlistitem.pas"/>
+        <UnitName Value="DoubleLinkedListItem"/>
       </Item9>
       <Item10>
         <Filename Value="..\Source\Collections\DoubleMemoryStack.pas"/>
@@ -188,73 +188,83 @@
         <UnitName Value="Sort"/>
       </Item42>
       <Item43>
-        <Filename Value="..\Source\StateMachine\StateMachine.pas"/>
-        <UnitName Value="StateMachine"/>
-      </Item43>
-      <Item44>
-        <Filename Value="..\Source\Strings\MdTokens.pas"/>
-        <Type Value="Include"/>
-      </Item44>
-      <Item45>
         <Filename Value="..\Source\type\DSBoolean.pas"/>
         <UnitName Value="DSBoolean"/>
-      </Item45>
-      <Item46>
+      </Item43>
+      <Item44>
         <Filename Value="..\Source\type\DSDate.pas"/>
         <UnitName Value="DSDate"/>
-      </Item46>
-      <Item47>
+      </Item44>
+      <Item45>
         <Filename Value="..\Source\type\DSDouble.pas"/>
         <UnitName Value="DSDouble"/>
-      </Item47>
-      <Item48>
+      </Item45>
+      <Item46>
         <Filename Value="..\Source\type\DSType.pas"/>
         <UnitName Value="DSType"/>
-      </Item48>
-      <Item49>
+      </Item46>
+      <Item47>
         <Filename Value="..\Source\type\IntegerType.pas"/>
         <UnitName Value="IntegerType"/>
-      </Item49>
-      <Item50>
+      </Item47>
+      <Item48>
         <Filename Value="..\Source\type\InterfaceObject.pas"/>
         <UnitName Value="InterfaceObject"/>
-      </Item50>
-      <Item51>
+      </Item48>
+      <Item49>
         <Filename Value="..\Source\type\StringType.pas"/>
         <UnitName Value="StringType"/>
-      </Item51>
-      <Item52>
+      </Item49>
+      <Item50>
         <Filename Value="..\Source\Utils\BitOperator.pas"/>
         <UnitName Value="BitOperator"/>
-      </Item52>
-      <Item53>
+      </Item50>
+      <Item51>
         <Filename Value="..\Source\Utils\Cyrillic.pas"/>
         <UnitName Value="Cyrillic"/>
-      </Item53>
-      <Item54>
+      </Item51>
+      <Item52>
         <Filename Value="..\Source\Utils\IniHelper.pas"/>
         <UnitName Value="IniHelper"/>
-      </Item54>
-      <Item55>
+      </Item52>
+      <Item53>
         <Filename Value="..\Source\Utils\VersionInfo.pas"/>
         <UnitName Value="VersionInfo"/>
-      </Item55>
-      <Item56>
+      </Item53>
+      <Item54>
         <Filename Value="..\Source\ValueConverter\uValueConverter.pas"/>
         <UnitName Value="uValueConverter"/>
-      </Item56>
-      <Item57>
+      </Item54>
+      <Item55>
         <Filename Value="..\Source\Collections\SingleLinkedListN.pas"/>
         <UnitName Value="SingleLinkedListN"/>
+      </Item55>
+      <Item56>
+        <Filename Value="..\Source\StateMachine\StateMachine.pas"/>
+        <UnitName Value="StateMachine"/>
+      </Item56>
+      <Item57>
+        <Filename Value="..\Source\Strings\MdTokens.pas"/>
+        <UnitName Value="MdTokens"/>
       </Item57>
+      <Item58>
+        <Filename Value="..\Source\Collections\Pool.pas"/>
+        <UnitName Value="Pool"/>
+      </Item58>
+      <Item59>
+        <Filename Value="..\Source\Collections\dlinkedlist.pas"/>
+        <UnitName Value="DLinkedList"/>
+      </Item59>
+      <Item60>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <UnitName Value="slinkedlist"/>
+      </Item60>
     </Files>
-    <RequiredPkgs Count="2">
+    <CompatibilityMode Value="True"/>
+    <RequiredPkgs Count="1">
       <Item1>
-        <PackageName Value="sparta_generics"/>
-      </Item1>
-      <Item2>
         <PackageName Value="FCL"/>
-      </Item2>
+      </Item1>
     </RequiredPkgs>
     <UsageOptions>
       <UnitPath Value="$(PkgOutDir)"/>

@@ -1,7 +1,5 @@
 unit DoubleLinkedListN;
 
-{$mode delphiunicode}
-
 interface
 
 uses

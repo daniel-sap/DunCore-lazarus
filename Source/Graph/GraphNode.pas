@@ -1,13 +1,15 @@
 unit GraphNode;
 
-{$mode delphiunicode}
-
 interface
 
 uses
   LinkedList, LinkedListNode, ObserverObjects;
 
+const
+  N_ADD_DEPENDENCY = 'addDependency';
+
 type
+
   TGraphNode = class
   private
     fItem: TObject;
@@ -20,16 +22,15 @@ type
     destructor Destroy(); override;
 
     property Item: TObject read fItem write fItem;
+  published
     property Data3: TObject read fData write fData;
   end;
 
   TGraphNodeIterateEvent = procedure (aNode: TGraphNode) of object;
 
-  TGraphNodeListItem = class(TLinkedListItem<TGraphNode>);
-
   TGraphIterator1 = class
   private
-    iterator: TLinkedList<TGraphNodeListItem>;
+    iterator: TLinkedList<TLinkedListItem<TGraphNode>>;
     fOnIterate: TGraphNodeIterateEvent;
   public
     Nodes: TLinkedList<TGraphNode>;
@@ -47,23 +48,25 @@ type
     procedure changeNodeData(aNode: TGraphNode; aData: TObject);
     function getElementNode(aElement: TObject): TGraphNode;
     procedure setElementNode(aElement: TObject; aNode: TGraphNode);
+
   public
-    procedure makeDependancyNode(aElement: TObject; aData: TObject); overload;
-    procedure makeDependancyNode(aElement: TObject); overload;
-    procedure makeDependancy(aRootNodes: TLinkedList<TGraphNode>; aParent, aElement: TObject);
-    procedure makeDependency(aRootNodes: TLinkedList<TGraphNode>; aParent: TObject; aChildNode: TGraphNode); overload;
-    procedure makeDependency(aRootNodes: TLinkedList<TGraphNode>; aParentNode: TGraphNode; aChild: TObject); overload;
-    procedure makeDependency(aParentNode, aChildNode: TGraphNode); overload;
+    procedure makeDependencyNode(aElement: TObject; aData: TObject); overload;
+    procedure makeDependencyNode(aElement: TObject); overload;
+    procedure addDependency(aRootNodes: TLinkedList<TGraphNode>; aParentNode, aChildNode: TGraphNode); overload;
+    procedure addDependency(aRootNodes: TLinkedList<TGraphNode>; aParentNode: TGraphNode; aChild: TObject); overload;
+    procedure addDependency(aRootNodes: TLinkedList<TGraphNode>; aParent: TObject; aChildNode: TGraphNode); overload;
+    procedure addDependency(aRootNodes: TLinkedList<TGraphNode>; aParent, aElement: TObject); overload;
     procedure removeDependency(aParentNode, aChildNode: TGraphNode); overload;
     procedure removeDependency(aRootNodes: TLinkedList<TGraphNode>; aParent, aChild: TObject); overload;
     procedure removeDependencyClearData(aRootNodes: TLinkedList<TGraphNode>; aParent, aChild: TObject); overload;
     procedure removePrevDependencies(aRootNodes: TLinkedList<TGraphNode>; aNode: TGraphNode);
+    function hasDependency(aParent, aChild: TObject): Boolean;
   end;
 
 implementation
 
 uses
-  SysUtils;
+  SysUtils, rtti;
 
 constructor TGraphNode.Create;
 begin
@@ -83,7 +86,7 @@ end;
 
 constructor TGraphIterator1.Create;
 begin
-  iterator := TLinkedList<TGraphNodeListItem>.Create;
+  iterator := TLinkedList<(TLinkedListItem<TGraphNode>)>.Create();
 end;
 
 destructor TGraphIterator1.Destroy;
@@ -94,39 +97,52 @@ end;
 
 procedure TGraphIterator1.execute;
 var
-  current: TLinkedListItem<TGraphNodeListItem>;
+  current: TLinkedListItem<TLinkedListItem<TGraphNode>>;
+
+  function getFirstLevelHolder(aNodeItem: TLinkedListItem<TGraphNode>): TLinkedListItem<TLinkedListItem<TGraphNode>>;
+  begin
+    if iterator.First = nil then
+      Result := iterator.add(aNodeItem)
+    else begin
+      Result := iterator.First;
+      Result.Data := Nodes.First;
+    end;
+  end;
 
   procedure goDown();
   begin
     if current.Next <> nil then begin
-      current.Next.Data := TGraphNodeListItem(current.Data.Data.Children.First);
+      current.Next.Data := current.Data.Data.Children.First;
       current := current.Next;
     end
     else begin
-      current := iterator.add(TGraphNodeListItem(current.Data.Data.Children.First));
+      current := iterator.add(current.Data.Data.Children.First);
     end;
   end;
 
   procedure processNodes();
+  var
+    node: TGraphNode;
   begin
     goDown();
     while current.Data <> nil do begin
-      Inc(current.Data.Data.Counter);
-      if (current.Data.Data.Counter >= current.Data.Data.Parents.Count) then begin
-        fOnIterate(current.Data.Data);
-        current.Data.Data.Counter := 0;
-        if current.Data.Data.Children.First <> nil then begin
+      node := current.Data.Data;
+      Inc(node.Counter);
+      if (node.Counter >= node.Parents.Count) then begin
+        fOnIterate(node);
+        node.Counter := 0;
+        if node.Children.First <> nil then begin
           goDown();
           Continue;
         end;
       end;
 
-      current.Data := TGraphNodeListItem(current.Data.Next);
+      current.Data := current.Data.Next;
       while current.Data = nil do begin
         current := current.Prev;
         if current.Prev = nil then
           Exit;
-        current.Data := TGraphNodeListItem(current.Data.Next);
+        current.Data := current.Data.Next;
       end;
     end;
 
@@ -136,18 +152,13 @@ begin
   if not Assigned(fOnIterate) then
     Exit;
 
-  if iterator.First = nil then
-    current := iterator.add(TGraphNodeListItem(Nodes.First))
-  else begin
-    current := iterator.First;
-    current.Data := TGraphNodeListItem(Nodes.First);
-  end;
+  current := getFirstLevelHolder(Nodes.First);
 
   while current.Data <> nil do begin
     fOnIterate(current.Data.Data);
     current.Data.Data.Counter := 0;
     processNodes;
-    current.Data := TGraphNodeListItem(current.Data.Next);
+    current.Data := current.Data.Next;
   end;
 end;
 
@@ -182,7 +193,7 @@ begin
   self.notify(oldValue, aNode);
 end;
 
-procedure TGraphUtils.makeDependancyNode(aElement: TObject);
+procedure TGraphUtils.makeDependencyNode(aElement: TObject);
 var
   vNode: TGraphNode;
 begin
@@ -196,7 +207,7 @@ begin
   doElementRelationChange(aElement, vNode);
 end;
 
-procedure TGraphUtils.makeDependancyNode(aElement: TObject; aData: TObject);
+procedure TGraphUtils.makeDependencyNode(aElement: TObject; aData: TObject);
 var
   vNode: TGraphNode;
 begin
@@ -211,17 +222,21 @@ begin
     changeNodeData(vNode, aData);
 end;
 
-procedure TGraphUtils.makeDependency(aParentNode, aChildNode: TGraphNode);
+procedure TGraphUtils.addDependency(aRootNodes: TLinkedList<TGraphNode>; aParentNode, aChildNode: TGraphNode);
 begin
+  if (aChildNode.Parents.First = nil) then begin
+    removeRootNode(aRootNodes, aChildNode);
+  end;
+
   aParentNode.Children.Add(aChildNode);
   aChildNode.Parents.Add(aParentNode);
 
   Subject := Self;
-  PropertyName := 'MakeDependency';
+  PropertyName := N_ADD_DEPENDENCY;
   notify(aParentNode, aChildNode);
 end;
 
-procedure TGraphUtils.makeDependancy(aRootNodes: TLinkedList<TGraphNode>; aParent, aElement: TObject);
+procedure TGraphUtils.addDependency(aRootNodes: TLinkedList<TGraphNode>; aParent, aElement: TObject);
 var
   vParentNode: TGraphNode;
   vChildNode: TGraphNode;
@@ -235,24 +250,18 @@ begin
     addRootNode(aRootNodes, vParentNode);
   end;
   vChildNode := getElementNode(aElement);
-  if (vChildNode.Parents.First = nil) then begin
-    removeRootNode(aRootNodes, vChildNode);
-  end;
-  makeDependency(vParentNode, vChildNode);
+  addDependency(aRootNodes, vParentNode, vChildNode);
 end;
 
-procedure TGraphUtils.makeDependency(aRootNodes: TLinkedList<TGraphNode>; aParentNode: TGraphNode; aChild: TObject);
+procedure TGraphUtils.addDependency(aRootNodes: TLinkedList<TGraphNode>; aParentNode: TGraphNode; aChild: TObject);
 var
   vChildNode: TGraphNode;
 begin
   vChildNode := getElementNode(aChild);
-  if (vChildNode.Parents.First = nil) then begin
-    removeRootNode(aRootNodes, vChildNode);
-  end;
-  makeDependency(aParentNode, vChildNode);
+  addDependency(aRootNodes, aParentNode, vChildNode);
 end;
 
-procedure TGraphUtils.makeDependency(aRootNodes: TLinkedList<TGraphNode>; aParent: TObject; aChildNode: TGraphNode);
+procedure TGraphUtils.addDependency(aRootNodes: TLinkedList<TGraphNode>; aParent: TObject; aChildNode: TGraphNode);
 var
   vParentNode: TGraphNode;
 begin
@@ -264,10 +273,7 @@ begin
     doElementRelationChange(aParent, vParentNode);
     addRootNode(aRootNodes, vParentNode);
   end;
-  if aChildNode.Parents.First = nil then begin
-    removeRootNode(aRootNodes, aChildNode);
-  end;
-  makeDependency(vParentNode, aChildNode);
+  addDependency(aRootNodes, vParentNode, aChildNode);
 end;
 
 procedure TGraphUtils.removeDependency(aRootNodes: TLinkedList<TGraphNode>; aParent, aChild: TObject);
@@ -363,32 +369,51 @@ begin
 end;
 
 function TGraphUtils.getElementNode(aElement: TObject): TGraphNode;
-//TODO migration
-//var
-//  rttiType: TRttiType;
-//  context: TRTTIContext;
-//  prop: TRttiProperty;
+var
+  rttiType: TRttiType;
+  context: TRTTIContext;
+  prop: TRttiProperty;
 begin
-  //context := TRTTIContext.Create;
-  //rttiType := context.GetType(aElement.ClassType);
-  //prop := rttiType.GetProperty('Relation');
-  //
-  //if prop = nil then
-  //  raise Exception.Create('TGraphUtils: Missing property');
-  //
-  //Result := TGraphNode(prop.GetValue(aElement).AsObject);
+  context := TRTTIContext.Create;
+  rttiType := context.GetType(aElement.ClassType);
+  prop := rttiType.GetProperty('Relation');
+
+  if prop = nil then
+    raise Exception.Create('TGraphUtils: Missing property - Relation in ' + aElement.ClassName);
+
+  Result := TGraphNode(prop.GetValue(aElement).AsObject);
+  context.Free;
+end;
+
+function TGraphUtils.hasDependency(aParent, aChild: TObject): Boolean;
+var
+  vParentNode: TGraphNode;
+  vChildNode: TGraphNode;
+begin
+  Result := False;
+  vParentNode := getElementNode(aParent);
+  if vParentNode = nil then
+    Exit;
+
+  vChildNode := getElementNode(aChild);
+  if vChildNode = nil then
+    Exit;
+
+  Result := (vParentNode.Children.findNode(vChildNode) <> nil) and
+            (vChildNode.Parents.findNode(vParentNode) <> nil);
 end;
 
 procedure TGraphUtils.setElementNode(aElement: TObject; aNode: TGraphNode);
-//var
-//  rttiType: TRttiType;
-//  context: TRTTIContext;
-//  prop: TRttiProperty;
+var
+  rttiType: TRttiType;
+  context: TRTTIContext;
+  prop: TRttiProperty;
 begin
-  //context := TRTTIContext.Create;
-  //rttiType := context.GetType(aElement.ClassType);
-  //prop := rttiType.GetProperty('Relation');
-  //prop.SetValue(aElement, aNode);
+  context := TRTTIContext.Create;
+  rttiType := context.GetType(aElement.ClassType);
+  prop := rttiType.GetProperty('Relation');
+  prop.SetValue(aElement, aNode);
+  context.Free;
 end;
 
 end.

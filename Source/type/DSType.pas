@@ -1,11 +1,9 @@
 unit DSType;
 
-{$mode delphiunicode}
-
 interface
 
 uses
-  Collections, ObserverIntf, ObserverObjects;
+  Generics.Collections, ObserverIntf, ObserverObjects;
 
 type
   IChangeListener = interface

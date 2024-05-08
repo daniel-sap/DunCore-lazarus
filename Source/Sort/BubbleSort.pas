@@ -23,8 +23,7 @@ var
   i, j: Integer;
 begin
   for i := aList.Count-1 downto 2 do begin
-    for j := 0 to i do
-    begin
+    for j := 0 to i do begin
 
     end;
   end;

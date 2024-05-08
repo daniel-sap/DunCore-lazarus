@@ -39,9 +39,11 @@ var
   isUp: Boolean;
   letter: Char;
   value: String;
+  len: Integer;
 begin
   Result := '';
-  for i := 1 to Length(Text) do begin
+  len := Length(Text);
+  for i := 1 to len do begin
     letter := Text[i];
 //    isUp := letter <> upcase(letter);
 //    if isUp then

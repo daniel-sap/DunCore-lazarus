@@ -1,7 +1,5 @@
 unit SingleLinkedListNodeIntf;
 
-{$mode delphiunicode}
-
 interface
 
 type

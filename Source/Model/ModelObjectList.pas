@@ -1,7 +1,5 @@
 unit ModelObjectList;
 
-{$mode delphiunicode}
-
 interface
 
 uses

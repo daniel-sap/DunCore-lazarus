@@ -3,15 +3,15 @@ unit StateMachine;
 interface
 
 uses
-  InterfaceObject, Contnrs;
+  InterfaceObject, Contnrs, Classes;
 
 type
 
   TState = class(TInterfaceObject)
   public
-    procedure Activate; virtual; abstract;
-    procedure Deactivate; virtual; abstract;
-    procedure Restart(); virtual;
+    procedure activate; virtual; abstract;
+    procedure deactivate; virtual; abstract;
+    procedure restart(); virtual;
   end;
 
   TStateMachine = class
@@ -19,11 +19,13 @@ type
     fStates: TObjectList;
     fState: TState;
     fStartState: TState;
+    fAfterStateChange: TNotifyEvent;
   protected
     procedure doBeforeActivate(); virtual;
     procedure doAfterDeactivate(); virtual;
     function getState: TState; virtual;
     procedure setState(const Value: TState); virtual;
+    procedure doAfterStateChange(); virtual;
   public
     constructor Create(); virtual;
     destructor Destroy; override;
@@ -33,6 +35,8 @@ type
     property State: TState read getState write setState;
     property StartState: TState read fStartState write fStartState;
     property States: TObjectList read fStates;
+
+    property AfterStateChange: TNotifyEvent read fAfterStateChange write fAfterStateChange;
   end;
 
 implementation
@@ -58,7 +62,7 @@ end;
 procedure TStateMachine.setState(const Value: TState);
 begin
   if (Value = fState) then
-    Exit;
+    exit;
 
   if fState <> nil then begin
     fState.deactivate;
@@ -71,6 +75,7 @@ begin
     doBeforeActivate();
     fState.activate;
   end;
+  doAfterStateChange();
 end;
 
 procedure TStateMachine.doAfterDeactivate;
@@ -81,6 +86,14 @@ end;
 procedure TStateMachine.doBeforeActivate;
 begin
 
+end;
+
+procedure TStateMachine.doAfterStateChange;
+begin
+  if not Assigned(fAfterStateChange) then
+    Exit;
+
+  fAfterStateChange(Self);
 end;
 
 function TStateMachine.getState: TState;

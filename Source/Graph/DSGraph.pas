@@ -18,6 +18,7 @@ type
 
   public
     X, Y: Double;
+    name: String;
     constructor Create(); virtual;
     destructor Destroy; override;
     property Edges: TList<TGraphEdge> read fEdges;
@@ -89,13 +90,13 @@ function TGraph.createGraphEdge: TGraphEdge;
 begin
   if EdgePool.Count > 0 then begin
     Result := EdgePool.Pop();
-    TList<TObject>(Result.Obj).Clear;
+    TList(Result.Obj).Clear;
     Result.fCycles.Clear;
     Result.fMarked := False;
   end
   else begin
     Result := TGraphEdge.Create();
-    Result.Obj := TList<TObject>.Create;
+    Result.Obj := TList.Create;
   end;
 end;
 
@@ -104,6 +105,7 @@ begin
   if (PointPool.Count > 0) then begin
     Result := PointPool.Pop();
     Result.Edges.Clear;
+    Result.Marked := False;
   end
   else begin
     Result := TGraphPoint.Create();
@@ -264,11 +266,11 @@ function TGraphEdge.Clone: TGraphEdge;
 begin
   if (EdgePool.Count > 0) then begin
     Result := EdgePool.Pop;
-    TList<TObject>(Result.Obj).Clear;
+    TList(Result.Obj).Clear;
   end
   else begin
     Result := TGraphEdge.Create();
-    Result.Obj := TList<TObject>.Create;
+    Result.Obj := TList.Create;
   end;
   Result.StartPoint := StartPoint;
   Result.EndPoint := EndPoint;

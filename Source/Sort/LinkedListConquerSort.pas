@@ -1,7 +1,5 @@
 unit LinkedListConquerSort;
 
-{$mode delphiunicode}
-
 interface
 
 uses
@@ -22,12 +20,12 @@ type
   private
     fList: TLinkedList<T>;
     fComparator: TComparator<T>;
-    fData: TLinkedList<(TConquerSortData<T>)>;
+    fData: TLinkedList<TConquerSortData<T>>;
 
     node1, node2: TLinkedListItem<T>;
 
     fData1, fData2: TConquerSortData<T>;
-    fCurrentDataNode: TLinkedListItem<(TConquerSortData<T>)>;
+    fCurrentDataNode: TLinkedListItem<TConquerSortData<T>>;
     fNode: TLinkedListItem<T>;
 
     procedure processFromNode();
@@ -79,19 +77,18 @@ begin
   fData := TLinkedList<(TConquerSortData<T>)>.Create();
   for i := 1 to 100 do
     fData.add(TConquerSortData<T>.Create);
+
   fCurrentDataNode := fData.First;
   fNode := aList.First;
   processFromNode();
   fNode := fCurrentDataNode.Data.Last.Next;
-  while (fNode <> nil) do
-  begin
+  while (fNode <> nil) do begin
     fCurrentDataNode := fCurrentDataNode.Next;
     processFromNode();
     fNode := fCurrentDataNode.Data.Last.Next;
   end;
 
-  while (fCurrentDataNode.Prev <> nil) do
-  begin
+  while (fCurrentDataNode.Prev <> nil) do begin
     fData1 := fCurrentDataNode.Prev.Data;
     fData2 := fCurrentDataNode.Data;
     mergeData();
@@ -169,8 +166,7 @@ begin
   node2 := fData2.First;
 
   fComparator.Compare(node1.Data, node2.Data);
-  if (fComparator.Result = 1) then
-  begin
+  if (fComparator.Result = 1) then begin
     fData1.First := node2;
     repeat
       if (node2 = fData2.Last) then begin
@@ -187,8 +183,7 @@ begin
     node1.Prev := node2.Prev;
   end;
 
-  while True do
-  begin
+  while True do begin
     repeat
       if (node1 = fData1.Last) then begin
         node1.Next := node2;
@@ -249,15 +244,13 @@ begin
   fNode := aList.First;
   processFromNode();
   fNode := fCurrentDataNode.Data.Last.getNext;
-  while (fNode <> nil) do
-  begin
+  while (fNode <> nil) do begin
     fCurrentDataNode := fCurrentDataNode.Next;
     processFromNode();
     fNode := fCurrentDataNode.Data.Last.getNext;
   end;
 
-  while (fCurrentDataNode.Prev <> nil) do
-  begin
+  while (fCurrentDataNode.Prev <> nil) do begin
     fData1 := fCurrentDataNode.Prev.Data;
     fData2 := fCurrentDataNode.Data;
     mergeData();
@@ -273,7 +266,7 @@ begin
     fCurrentDataNode.Data.Count := 1;
   end
   else begin
-    fComparator.Compare(TObject(fNode), TObject(fNode.getNext));
+    fComparator.Compare(fNode, fNode.getNext);
     fCurrentDataNode.Data.Count := 2;
     if (fComparator.Result = 1) then begin
       fCurrentDataNode.Data.First := fNode.getNext;
@@ -290,7 +283,7 @@ begin
         break;
       end
       else begin
-        fComparator.Compare(TObject(fNode), TObject(fNode.getNext));
+        fComparator.Compare(fNode, fNode.getNext);
         if (fComparator.Result = 1) then begin
           break;
         end
@@ -323,9 +316,8 @@ begin
   node1 := fData1.First;
   node2 := fData2.First;
 
-  fComparator.Compare(TObject(node1), TObject(node2));
-  if (fComparator.Result = 1) then
-  begin
+  fComparator.Compare(node1, node2);
+  if (fComparator.Result = 1) then begin
     fData1.First := node2;
     repeat
       if (node2 = fData2.Last) then begin
@@ -336,14 +328,13 @@ begin
 
       node2prev := node2;
       node2 := node2.getNext;
-      fComparator.Compare(TObject(node1), TObject(node2));
+      fComparator.Compare(node1, node2);
     until (fComparator.Result = -1);
     node2prev.setNext(node1);
     inc(movesCount);
   end;
 
-  while True do
-  begin
+  while True do begin
     repeat
       if (node1 = fData1.Last) then begin
         node1.setNext(node2);
@@ -379,6 +370,5 @@ function TSingleLinkedListConquerSort<T>.getDataCount: Integer;
 begin
   Result := fData.count;
 end;
-
 
 end.

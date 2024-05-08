@@ -1,11 +1,9 @@
 unit SingleLinkedList;
 
-{$mode delphiunicode}
-
 interface
 
 uses
-  SingleLinkedNode, Generics.Defaults;
+  SingleLinkedNode;
 
 type
 
@@ -108,7 +106,7 @@ end;
 
 function TSingleLinkedList<T>.addAfter(node: TSingleLinkedNode<T>; aData: T): TSingleLinkedNode<T>;
 begin
-  if node = nil then begin
+  if not Assigned(node) then begin
     Result := add(aData);
     Exit;
   end;

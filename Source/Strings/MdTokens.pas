@@ -1,20 +1,3 @@
-{ $HDR$}
-{**********************************************************************}
-{ Unit archived using Team Coherence                                   }
-{ Team Coherence is Copyright 2002 by Quality Software Components      }
-{                                                                      }
-{ For further information / comments, visit our WEB site at            }
-{ http://www.TeamCoherence.com                                         }
-{**********************************************************************}
-{}
-{ $Log:  10254: MdTokens.pas
-{
-{   Rev 1.1    14.5.2003 ã. 19:08:06  daniel
-}
-{
-{   Rev 1.0    08.2.2003 ã. 20:37:56  daniel
-}
-
 unit MdTokens;
 
 interface

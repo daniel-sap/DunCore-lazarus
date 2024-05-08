@@ -1,7 +1,5 @@
 unit LinkedListNode;
 
-{$mode delphiunicode}
-
 interface
 
 type

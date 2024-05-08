@@ -1,26 +1,24 @@
 unit Logic;
 
-{$mode delphiunicode}
-
 interface
 
 type
 
   TLogic = class(TObject, IInterface)
-  protected
-    function QueryInterface(constref IID: TGUID; out Obj): Longint; StdCall;
-    function _AddRef: LongInt; stdcall;
-    function _Release: LongInt; stdcall;
+  public
+    function QueryInterface(constref IID: TGUID; out Obj): Longint; stdcall;
+    function _AddRef: Longint; stdcall;
+    function _Release: Longint; stdcall;
   end;
 
 implementation
 
-function TLogic._AddRef: LongInt;
+function TLogic._AddRef: Longint;
 begin
   Result := 0;
 end;
 
-function TLogic._Release: LongInt;
+function TLogic._Release: Longint;
 begin
   Result := 0;
 end;

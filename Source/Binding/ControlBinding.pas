@@ -1,7 +1,5 @@
 unit ControlBinding;
 
-{$mode delphiunicode}
-
 interface
 
 uses

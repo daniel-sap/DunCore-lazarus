@@ -7,16 +7,16 @@ uses
 
 type
 
-  TListSource = class(TCompareSource)
+  TListSource<T: class> = class(TCompareSource<T>)
   public
-    List: TList<TObject>;
-    function getItem(Index: Integer): TObject; override;
+    List: TList<T>;
+    function getItem(Index: Integer): T; override;
     procedure exchange(i, j: Integer); override;
   end;
 
   TListQuickSort<T: class> = class
   public
-    procedure sort(aList: TList<TObject>; comparator: TComparator<T>);
+    procedure sort(aList: TList<T>; comparator: TComparator<T>);
   end;
 
 implementation
@@ -24,30 +24,35 @@ implementation
 uses
   QuickSort;
 
-procedure TListQuickSort<T>.sort(aList: TList<TObject>; comparator: TComparator<T>);
+procedure TListQuickSort<T>.sort(aList: TList<T>; comparator: TComparator<T>);
 var
-  source: TListSource;
+  source: TListSource<T>;
   quickSort: TQuickSort<T>;
 begin
-  source := TListSource.Create;
+  if aList.Count < 2 then
+    exit;
+
+  source := TListSource<T>.Create;
   source.List := aList;
   quickSort := TQuickSort<T>.Create;
   quickSort.source := source;
+
   quickSort.sort(0, aList.Count-1, comparator);
-  comparator.Free;
+
   quickSort.Free;
+  source.Free;
 end;
 
-procedure TListSource.exchange(i, j: Integer);
+procedure TListSource<T>.exchange(i, j: Integer);
 var
-  temp: TObject;
+  temp: T;
 begin
   temp := list[i];
   List[i] := List[j];
   List[j] := temp;
 end;
 
-function TListSource.getItem(Index: Integer): TObject;
+function TListSource<T>.getItem(Index: Integer): T;
 begin
   Result := List[Index];
 end;

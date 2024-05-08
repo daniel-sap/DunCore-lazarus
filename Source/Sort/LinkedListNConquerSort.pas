@@ -3,8 +3,8 @@ unit LinkedListNConquerSort;
 interface
 
 uses
-  SingleLinkedListDataNodeIntf, SingleLinkedListNodeIntf, SingleLinkedListN, Sort, LinkedList, LinkedListNode,
-  SingleLinkedListDataNode;
+  SingleLinkedListDataNodeIntf, SingleLinkedListNodeIntf, SingleLinkedListN,
+  LinkedList, LinkedListNode, SingleLinkedListDataNode, Sort;
 
 type
 
@@ -136,8 +136,7 @@ begin
   node2 := fData2.First;
 
   fComparator.Compare(TObject(node1), TObject(node2));
-  if (fComparator.Result = 1) then
-  begin
+  if (fComparator.Result = 1) then begin
     fData1.First := node2;
     repeat
       if (node2 = fData2.Last) then begin
@@ -154,8 +153,7 @@ begin
     inc(movesCount);
   end;
 
-  while True do
-  begin
+  while True do begin
     repeat
       if (node1 = fData1.Last) then begin
         node1.setNext(node2);

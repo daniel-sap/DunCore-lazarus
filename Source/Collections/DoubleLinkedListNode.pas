@@ -1,30 +1,28 @@
 unit DoubleLinkedListNode;
 
-{$mode delphiunicode}
-
 interface
 
 uses
-  SingleLinkedListNode, DoubleLinkedListNodeIntf, SingleLinkedListNodeIntf;
+  SingleLinkedListNode, DoubleLinkedListItem, SingleLinkedListNodeIntf;
 
 type
 
-  TDoubleLinkedListNode = class(TSingleLinkedListNode, ISingleLinkedListNode, IDoubleLinkedListNode)
+  TDoubleLinkedListNode = class(TSingleLinkedListNode, ISingleLinkedListNode, IDoubleLinkedListItem)
   private
-    fPrev: IDoubleLinkedListNode;
+    fPrev: IDoubleLinkedListItem;
   public
-    function getPrev: IDoubleLinkedListNode;
-    procedure setPrev(Node: IDoubleLinkedListNode);
+    function getPrev: IDoubleLinkedListItem;
+    procedure setPrev(Node: IDoubleLinkedListItem);
   end;
 
 implementation
 
-function TDoubleLinkedListNode.getPrev: IDoubleLinkedListNode;
+function TDoubleLinkedListNode.getPrev: IDoubleLinkedListItem;
 begin
   Result := fPrev;
 end;
 
-procedure TDoubleLinkedListNode.setPrev(Node: IDoubleLinkedListNode);
+procedure TDoubleLinkedListNode.setPrev(Node: IDoubleLinkedListItem);
 begin
   fPrev := Node;
 end;

@@ -1,7 +1,5 @@
 unit DoubleMemoryStack;
 
-{$mode delphiunicode}
-
 interface
 
 type

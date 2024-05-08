@@ -1,15 +1,13 @@
 unit DoubleLinkedList;
 
-{$mode delphiunicode}
-
 interface
 
 uses
-  SingleLinkedList2, DoubleLinkedListNodeIntf;
+  SingleLinkedList2, DoubleLinkedListItem;
 
 type
 
-  TDoubleLinkedList<T: IDoubleLinkedListNode> = class(TSingleLinkedList<T>)
+  TDoubleLinkedList<T: IDoubleLinkedListItem> = class(TSingleLinkedList<T>)
   private
 
   public
@@ -25,28 +23,29 @@ uses
 
 procedure TDoubleLinkedList<T>.add(Node: T);
 begin
-  if (Node = nil) then
+  if not Assigned(Node) then
     Exit;
 
-  if (First = nil) then
-    First := Node
-  else begin
+  if Assigned(First) then begin
     Node.setNext(First);
     First.setPrev(Node);
+    First := Node;
+  end
+  else begin
     First := Node;
   end;
 end;
 
 procedure TDoubleLinkedList<T>.add(aPrev, aNode: T);
 var
-  vNext: IDoubleLinkedListNode;
+  vNext: IDoubleLinkedListItem;
 begin
-  if (aPrev = nil) then begin
+  if not Assigned(aPrev) then begin
     add(aNode);
-    Exit;
+    exit;
   end;
 
-  vNext := IDoubleLinkedListNode(aPrev.getNext);
+  vNext := IDoubleLinkedListItem(aPrev.getNext);
 
   aNode.setNext(vNext);
   aNode.setPrev(aPrev);
@@ -59,8 +58,9 @@ function TDoubleLinkedList<T>.extractAfter(aNode: T): T;
 begin
   Result := T(aNode.getNext());
   aNode.setNext(nil);
-  if (Result <> nil) then
-    IDoubleLinkedListNode(Result).setPrev(nil);
+  if Assigned(Result) then begin
+    Result.setPrev(nil);
+  end;
 end;
 
 end.

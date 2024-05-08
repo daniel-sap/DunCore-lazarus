@@ -1,11 +1,9 @@
 unit LinkedList;
 
-{$mode delphiunicode}
-
 interface
 
 uses
-  LinkedListNode, Generics.Defaults;
+  LinkedListNode;
 
 type
 
@@ -17,16 +15,21 @@ type
   public
     constructor Create(); virtual;
     destructor Destroy(); override;
-    procedure addNode(item: TLinkedListItem<T>);
+    // Adds node at the end of list
+    procedure addNode(Node: TLinkedListItem<T>);
+    procedure addNodeBefore(item, NewNode: TLinkedListItem<T>);
+    procedure addNodeRange(firstNode, lastNode: TLinkedListItem<T>);
+    procedure addFirstNode(NewNode: TLinkedListItem<T>);
     function add(data: T): TLinkedListItem<T>;
     function addAfter(item: TLinkedListItem<T>; aData: T): TLinkedListItem<T>;
     function addBefore(item: TLinkedListItem<T>; aData: T): TLinkedListItem<T>;
     function addFirst(aData: T): TLinkedListItem<T>;
     procedure addAtTop(aFirst, aLast: TLinkedListItem<T>);
 
-
     function extractFirst(): TLinkedListItem<T>;
     function extractAfter(aNode: TLinkedListItem<T>): TLinkedListItem<T>;
+    function extractLast(): TLinkedListItem<T>;
+    function extractAll(): TLinkedListItem<T>;
     procedure remove(item: T); overload;
     procedure remove(node: TLinkedListItem<T>); overload;
     procedure remove(fromNode, toNode: TLinkedListItem<T>); overload;
@@ -61,9 +64,9 @@ implementation
 procedure TLinkedList<T>.ConnectFirstAndLast;
 begin
   if First = nil then
-    Exit;
+    exit;
   if Last = nil then
-    Exit;
+    exit;
 
   First.Prev := Last;
   Last.Next := First;
@@ -83,32 +86,59 @@ end;
 
 function TLinkedList<T>.extractAfter(aNode: TLinkedListItem<T>): TLinkedListItem<T>;
 begin
-  if (aNode = nil) then
-    Result := extractFirst
-  else begin
+  if (aNode <> nil) then begin
     Result := aNode.Next;
     aNode.Next := Result.Next;
     if (aNode.Next <> nil) then
       aNode.Next.Prev := aNode;
+  end
+  else begin
+    Result := extractAll();
   end;
+end;
+
+function TLinkedList<T>.extractAll: TLinkedListItem<T>;
+begin
+  Result := First;
+  if First = nil then
+    exit;
+
+  fFirst := nil;
+  fLast := nil;
 end;
 
 function TLinkedList<T>.extractFirst: TLinkedListItem<T>;
 begin
   Result := First;
-  if (First <> nil) then begin
-    if (fFirst = fLast) then begin
-      fFirst := nil;
-      fLast := nil;
-    end
-    else begin
-      fFirst := First.Next;
-      if (fFirst <> nil) then
-        First.Prev := Result.Prev;
-    end;
-    Result.Next := nil;
-    Result.Prev := nil;
+  if (First = nil) then
+    exit;
+
+  if (fFirst = fLast) then begin
+    fFirst := nil;
+    fLast := nil;
+  end
+  else begin
+    fFirst := First.Next;
+    if (fFirst <> nil) then
+      First.Prev := Result.Prev;
   end;
+  Result.Next := nil;
+  Result.Prev := nil;
+end;
+
+function TLinkedList<T>.extractLast: TLinkedListItem<T>;
+begin
+  Result := Last;
+
+  if (Last = nil) then
+    exit;
+
+  fLast := Last.Prev;
+  if Last = nil then
+    fFirst := nil
+  else
+    fLast.Next := Result.Next;
+
 end;
 
 function TLinkedList<T>.findNode(item: T): TLinkedListItem<T>;
@@ -126,18 +156,45 @@ begin
   end;
 end;
 
-procedure TLinkedList<T>.addNode(item: TLinkedListItem<T>);
+procedure TLinkedList<T>.addNode(Node: TLinkedListItem<T>);
 begin
   if (fFirst = nil) then begin
-    fFirst := item;
-    fLast := item;
+    fFirst := Node;
+    fLast := Node;
+    Exit;
+  end;
+
+  Node.Prev := fLast;
+  Node.Next := nil;
+  fLast.Next := Node;
+  fLast := Node;
+end;
+
+procedure TLinkedList<T>.addNodeBefore(item, NewNode: TLinkedListItem<T>);
+begin
+  if item = First then begin
+    addFirstNode(NewNode);
+    Exit;
+  end;
+
+  item.Prev.Next := NewNode;
+  NewNode.Prev := item.Prev;
+  NewNode.Next := item;
+  item.Prev := NewNode;
+end;
+
+procedure TLinkedList<T>.addNodeRange(firstNode, lastNode: TLinkedListItem<T>);
+begin
+  if First = nil then begin
+    firstNode.Prev := nil;
+    lastNode.Next := nil;
+    fFirst := firstNode;
+    fLast := lastNode;
     exit;
   end;
 
-  item.Prev := fLast;
-  item.Next := nil;
-  fLast.Next := item;
-  fLast := item;
+  fLast.Next := firstNode;
+  fLast := lastNode;
 end;
 
 function TLinkedList<T>.add(data: T): TLinkedListItem<T>;
@@ -216,6 +273,21 @@ begin
 
   Result.Next := First;
   First := Result;
+end;
+
+procedure TLinkedList<T>.addFirstNode(NewNode: TLinkedListItem<T>);
+begin
+  if first <> nil then begin
+    if First.Prev <> nil then
+      First.Prev.Next := NewNode;
+    NewNode.Prev := First.Prev;
+    First.Prev := NewNode;
+  end
+  else
+    NewNode.Prev := nil;
+
+  NewNode.Next := First;
+  First := NewNode;
 end;
 
 procedure TLinkedList<T>.FreeAll;

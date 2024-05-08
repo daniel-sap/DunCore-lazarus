@@ -1,7 +1,5 @@
 unit ListElementProperty;
 
-{$mode delphiunicode}
-
 interface
 
 uses

@@ -1,11 +1,9 @@
 unit EventListener;
 
-{$mode delphiunicode}
-
 interface
 
 uses
-  TypInfo;
+  Rtti;
 
 type
 
@@ -14,7 +12,7 @@ type
     fObj: TObject;
     fListenerMethodName: string;
   public
-    function getListenerMethod: TMethod;
+    function getListenerMethod: TRttiMethod;
     property Obj: TObject read fObj write fObj;
     property ListenerMethodName: string read fListenerMethodName write fListenerMethodName;
 
@@ -23,15 +21,15 @@ type
 implementation
 
 
-function TEventListener.getListenerMethod: TMethod;
-//var
-//  context: TRttiContext;
+function TEventListener.getListenerMethod: TRttiMethod;
+var
+  context: TRttiContext;
 begin
-//  context := TRttiContext.Create();
+  context := TRttiContext.Create();
   try
-//    Result := context.GetType(fObj.ClassType).GetMethod(fListenerMethodName);
+    Result := context.GetType(fObj.ClassType).GetMethod(fListenerMethodName);
   finally
-//    context.Free;
+    context.Free;
   end;
 end;
 

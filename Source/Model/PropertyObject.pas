@@ -1,7 +1,5 @@
 unit PropertyObject;
 
-{$mode delphiunicode}
-
 interface
 
 uses

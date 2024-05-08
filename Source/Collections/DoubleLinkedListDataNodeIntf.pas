@@ -1,14 +1,12 @@
 unit DoubleLinkedListDataNodeIntf;
 
-{$mode delphiunicode}
-
 interface
 
 uses
-  DoubleLinkedListNodeIntf;
+  DoubleLinkedListItem;
 type
 
-  IDoubleLinkedListDataNode<T> = interface(IDoubleLinkedListNode)
+  IDoubleLinkedListDataNode<T> = interface(IDoubleLinkedListItem)
     procedure setData(aData: T);
     function getData(): T;
   end;

@@ -1,7 +1,5 @@
 unit VersionInfo;
 
-{$mode delphiunicode}
-
 interface
 
 function getExeVersion(aFileName: String; const VerName: string): string;
@@ -19,17 +17,16 @@ var
   fBuffer: PChar;
   FSize: DWORD;
   FHandle: DWORD;
+  fileName: PChar;
   fValid: Boolean;
   translationString: String;
   p: Pointer;
 begin
-  Result := '';
-{
-  FSize := GetFileVersionInfoSize(PChar(afileName), FHandle);
+  FSize := GetFileVersionInfoSizeW(PWideChar(aFileName), fHandle);
   if FSize > 0 then
   try
     getMem(FBuffer, FSize);
-    fValid := GetFileVersionInfo(PChar(afileName), fHandle, fSize, fBuffer);
+    fValid := GetFileVersionInfoW(PWideChar(fileName), fHandle, fSize, fBuffer);
   except
     FValid := False;
     raise;
@@ -37,7 +34,7 @@ begin
 
   Result := '';
   if fValid then begin
-
+//    translationString := '';
     VerQueryValue(FBuffer, '\VarFileInfo\Translation', p, Len);
     if P <> nil then
       translationString := IntToHex(MakeLong(HiWord(Longint(P^)), LoWord(Longint(P^))), 8);

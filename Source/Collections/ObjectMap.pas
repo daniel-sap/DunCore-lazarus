@@ -1,7 +1,5 @@
 unit ObjectMap;
 
-{$mode delphiunicode}
-
 interface
 
 uses

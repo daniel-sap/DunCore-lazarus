@@ -1,7 +1,5 @@
 unit RemoveSecondListLogic;
 
-{$mode delphiunicode}
-
 interface
 
 uses
@@ -12,7 +10,7 @@ type
   // Before removing object from first lists it removes it from the second list.
   TRemoveSecondListLogic = class(TLogic, ObserverIntf.IObserver)
   private
-    fFirstLists: TList<TObject>;
+    fFirstLists: TList;
     fSecondList: TObjectList<TSubjectObject>;
     procedure setSecondList(const Value: TObjectList<TSubjectObject>);
   public
@@ -33,7 +31,7 @@ uses
 
 constructor TRemoveSecondListLogic.Create;
 begin
-  fFirstLists := TList<TObject>.Create;
+  fFirstLists := TList.Create;
 end;
 
 destructor TRemoveSecondListLogic.Destroy;
@@ -56,17 +54,15 @@ begin
   if fSecondList <> nil then begin
     for i := 0 to fSecondList.Count - 1 do
       fSecondList[i].unSubscribe(Self);
-    // TODO convert - missing methods
-//    fSecondList.BeforeListDeleteEvent.unSubscribe(Self);
-//    fSecondList.AfterListAppendEvent.unSubscribe(Self);
+    fSecondList.BeforeListDeleteEvent.unSubscribe(Self);
+    fSecondList.AfterListAppendEvent.unSubscribe(Self);
   end;
 
   fSecondList := Value;
 
   if fSecondList <> nil then begin
-    // TODO convert - missing methods
-//    fSecondList.AfterListAppendEvent.subscribe(Self);
-//    fSecondList.BeforeListDeleteEvent.subscribe(Self);
+    fSecondList.AfterListAppendEvent.subscribe(Self);
+    fSecondList.BeforeListDeleteEvent.subscribe(Self);
     for i := 0 to fSecondList.Count - 1 do
       fSecondList[i].subscribe(Self);
   end;
