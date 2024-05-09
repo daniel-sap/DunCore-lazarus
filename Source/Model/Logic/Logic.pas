@@ -6,9 +6,9 @@ type
 
   TLogic = class(TObject, IInterface)
   public
-    function QueryInterface(constref IID: TGUID; out Obj): Longint; stdcall;
-    function _AddRef: Longint; stdcall;
-    function _Release: Longint; stdcall;
+    function QueryInterface({$IFDEF FPC_HAS_CONSTREF}constref{$ELSE}const{$ENDIF} iid : tguid;out obj) : longint;{$IFNDEF WINDOWS}cdecl{$ELSE}stdcall{$ENDIF};
+    function _AddRef : longint;{$IFNDEF WINDOWS}cdecl{$ELSE}stdcall{$ENDIF};
+    function _Release : longint;{$IFNDEF WINDOWS}cdecl{$ELSE}stdcall{$ENDIF};
   end;
 
 implementation
