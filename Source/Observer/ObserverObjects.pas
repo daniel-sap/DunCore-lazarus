@@ -51,6 +51,25 @@ type
     property NotifyList: TInterfaceList read fObservers;
   end;
 
+  { TListEvents }
+
+  TListEvents = class
+  public
+    AfterAddEvent: TSubjectObject;
+
+    BeforeRemoveEvent: TSubjectObject;
+    AfterRemoveEvent: TSubjectObject;
+
+    AfterMoveEvent: TSubjectObject;
+
+    AfterEditEvent: TSubjectObject;
+    AfterChangeEvent: TSubjectObject;
+  public
+    constructor create(); virtual;
+    destructor Destroy(); override;
+    procedure addEventsToSubscriber(subscriber: TEventSubscriber);
+  end;
+
 implementation
 
 uses
@@ -112,7 +131,7 @@ var
   clonedList: TInterfaceList;
 begin
   if (fObservers.Count = 0) then
-    Exit;
+    exit;
 
   vSubjectChange := TSubjectChangeData.Create();
   vSubjectChange.Subject := Subject;
@@ -185,4 +204,51 @@ begin
   clonedList.Free;
 end;
 
+{ TListEvents }
+
+constructor TListEvents.create();
+begin
+  AfterAddEvent := TSubjectObject.Create();
+  AfterAddEvent.Subject := AfterAddEvent;
+
+  BeforeRemoveEvent := TSubjectObject.Create();
+  BeforeRemoveEvent.Subject := BeforeRemoveEvent;
+
+  AfterRemoveEvent := TSubjectObject.Create();
+  AfterRemoveEvent.Subject := AfterRemoveEvent;
+
+  AfterMoveEvent := TSubjectObject.Create();
+  AfterMoveEvent.Subject := AfterMoveEvent;
+
+  AfterEditEvent := TSubjectObject.Create();
+  AfterEditEvent.Subject := AfterEditEvent;
+
+  AfterChangeEvent := TSubjectObject.Create();
+  AfterChangeEvent.Subject := AfterChangeEvent;
+
+end;
+
+destructor TListEvents.Destroy;
+begin
+  freeAndNil(AfterAddEvent);
+  freeAndNil(BeforeRemoveEvent);
+  freeAndNil(AfterRemoveEvent);
+  freeAndNil(AfterMoveEvent);
+  freeAndNil(AfterEditEvent);
+  freeAndNil(AfterChangeEvent);
+
+  inherited Destroy;
+end;
+
+procedure TListEvents.addEventsToSubscriber(subscriber: TEventSubscriber);
+begin
+  subscriber.addEvent(AfterAddEvent);
+  subscriber.addEvent(BeforeRemoveEvent);
+  subscriber.addEvent(AfterRemoveEvent);
+  subscriber.addEvent(AfterMoveEvent);
+  subscriber.addEvent(AfterEditEvent);
+  subscriber.addEvent(AfterChangeEvent);
+end;
+
 end.
+
