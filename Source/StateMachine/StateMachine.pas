@@ -9,8 +9,8 @@ type
 
   TState = class(TInterfaceObject)
   public
-    procedure activate; virtual; abstract;
-    procedure deactivate; virtual; abstract;
+    procedure activate(); virtual; abstract;
+    procedure deactivate(); virtual; abstract;
     procedure restart(); virtual;
   end;
 
@@ -20,6 +20,7 @@ type
     fState: TState;
     fStartState: TState;
     fAfterStateChange: TNotifyEvent;
+    fKeepState: Boolean;
   protected
     procedure doBeforeActivate(); virtual;
     procedure doAfterDeactivate(); virtual;
@@ -30,13 +31,14 @@ type
     constructor Create(); virtual;
     destructor Destroy; override;
     procedure addState(aState: TState);
-    procedure ResetState; virtual;
+    procedure resetState(); virtual;
 
     property State: TState read getState write setState;
     property StartState: TState read fStartState write fStartState;
     property States: TObjectList read fStates;
 
     property AfterStateChange: TNotifyEvent read fAfterStateChange write fAfterStateChange;
+    property KeepState: Boolean read fKeepState write fKeepState;
   end;
 
 implementation
@@ -50,6 +52,7 @@ constructor TStateMachine.Create;
 begin
   fStates := TObjectList.Create();
   fState := nil;
+  fKeepState := false;
 end;
 
 destructor TStateMachine.Destroy;
@@ -106,7 +109,7 @@ begin
   fStates.Add(aState);
 end;
 
-procedure TStateMachine.ResetState;
+procedure TStateMachine.resetState;
 begin
   State := StartState;
 end;
@@ -115,8 +118,8 @@ end;
 
 procedure TState.Restart;
 begin
-  Deactivate;
-  Activate;
+  deactivate();
+  activate();
 end;
 
 end.
