@@ -21,7 +21,7 @@ uses
   SingleLinkedList2ConquerSort, Sort, DSBoolean, DSDate, DSDouble, DSType, 
   IntegerType, InterfaceObject, StringType, BitOperator, Cyrillic, IniHelper, 
   uValueConverter, SingleLinkedListN, StateMachine, MdTokens, Pool, 
-  SLinkedList, DLinkedList, DoubleLinkedListItem, LazarusPackageIntf;
+  SLinkedList, DLinkedList, DoubleLinkedListItem, DataPool, LazarusPackageIntf;
 
 implementation
 

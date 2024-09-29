@@ -9,7 +9,7 @@
       <PathDelim Value="\"/>
       <SearchPaths>
         <IncludeFiles Value="..\Source\Model;..\Source\Strings"/>
-        <OtherUnitFiles Value="..\Source\Binding;..\Source\Binding\VclControlBinding;..\Source\CBL;..\Source\Collections;..\Source\Graph;..\Source\Model;..\Source\Model\Logic;..\Source\Observer;..\Source\Sort;..\Source\StateMachine;..\Source\type;..\Source\Utils;..\Source\ValueConverter;..\Source\Strings"/>
+        <OtherUnitFiles Value="..\Source\Binding;..\Source\Binding\VclControlBinding;..\Source\CBL;..\Source\Collections;..\Source\Graph;..\Source\Model;..\Source\Model\Logic;..\Source\Observer;..\Source\Sort;..\Source\StateMachine;..\Source\type;..\Source\Utils;..\Source\ValueConverter;..\Source\Strings;..\Source\DataPool"/>
         <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
       </SearchPaths>
       <Parsing>
@@ -18,7 +18,7 @@
         </SyntaxOptions>
       </Parsing>
     </CompilerOptions>
-    <Files Count="58">
+    <Files Count="59">
       <Item1>
         <Filename Value="..\Source\CBL\AreaLogic.pas"/>
         <UnitName Value="AreaLogic"/>
@@ -251,6 +251,10 @@
         <Filename Value="..\Source\Collections\DoubleLinkedListItem.pas"/>
         <UnitName Value="DoubleLinkedListItem"/>
       </Item58>
+      <Item59>
+        <Filename Value="..\Source\DataPool\DataPool.pas"/>
+        <UnitName Value="DataPool"/>
+      </Item59>
     </Files>
     <CompatibilityMode Value="True"/>
     <RequiredPkgs Count="1">

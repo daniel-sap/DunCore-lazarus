@@ -80,7 +80,7 @@ end;
 
 destructor TLinkedList<T>.Destroy;
 begin
-  FreeAll;
+  freeAll();
   inherited;
 end;
 
@@ -161,7 +161,7 @@ begin
   if (fFirst = nil) then begin
     fFirst := Node;
     fLast := Node;
-    Exit;
+    exit;
   end;
 
   Node.Prev := fLast;
@@ -174,7 +174,7 @@ procedure TLinkedList<T>.addNodeBefore(item, NewNode: TLinkedListItem<T>);
 begin
   if item = First then begin
     addFirstNode(NewNode);
-    Exit;
+    exit;
   end;
 
   item.Prev.Next := NewNode;
@@ -211,7 +211,7 @@ function TLinkedList<T>.addAfter(item: TLinkedListItem<T>; aData: T): TLinkedLis
 begin
   if item = nil then begin
     Result := add(aData);
-    Exit;
+    exit;
   end;
 
   Result := TLinkedListItem<T>.Create();
@@ -232,7 +232,7 @@ begin
   if First = nil then begin
     fFirst := aFirst;
     fLast := aLast;
-    Exit;
+    exit;
   end;
   aFirst.Prev := First.Prev;
   if (aFirst.Prev <> nil) then
@@ -247,7 +247,7 @@ begin
   if item = First then begin
     addFirst(aData);
     Result := First;
-    Exit;
+    exit;
   end;
 
   Result := TLinkedListItem<T>.Create();
@@ -333,7 +333,7 @@ var
 begin
   Result := 0;
   if First = nil then
-    Exit;
+    exit;
 
   node := First;
   if (First.Prev = nil) then
@@ -361,7 +361,7 @@ var
 begin
   Result := 0;
   if First = nil then
-    Exit;
+    exit;
 
   node := First;
   if (First.Prev = nil) then
@@ -370,7 +370,7 @@ begin
     begin
       Result := Result + 1;
       if Result = aMax then
-        Exit;
+        exit;
       node := node.Next;
     end;
   end
@@ -381,7 +381,7 @@ begin
     begin
       Result := Result + 1;
       if Result = aMax then
-        Exit;
+        exit;
       node := node.Next;
     end;
   end;
@@ -434,7 +434,7 @@ var
   prevNode: TLinkedListItem<T>;
 begin
   if node.Prev = nil then
-    Exit;
+    exit;
 
   prevNode := node.Prev;
 
@@ -477,7 +477,6 @@ begin
   // The moved node will no longer be the first
   if (node = First) then
     fFirst := node.Next;
-
 
   node.Next.Prev := node.Prev;
   if (node.Prev <> nil) then

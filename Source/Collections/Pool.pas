@@ -3,7 +3,7 @@ unit Pool;
 interface
 
 uses
-  LinkedList, Generics.Collections, LinkedListNode, Classes;
+  LinkedList, LinkedListNode, Generics.Collections, Classes;
 
 type
 
@@ -19,7 +19,7 @@ type
     destructor Destroy(); override;
     function getOne(): T;
     procedure returnToPool(item: T);
-    class function createInstance: T;
+    function createInstance: T; virtual;
 
     procedure registerPoolUser(User: TObject);
     procedure unRegisterPoolUser(User: TObject);
@@ -53,11 +53,11 @@ end;
 procedure TPool<T>.doBeforePush(Item: T);
 begin
   if not Assigned(fBeforePush) then
-    Exit;
+    exit;
   fBeforePush(Item);
 end;
 
-class function TPool<T>.createInstance: T;
+function TPool<T>.createInstance: T;
 var
   AValue: TValue;
   ctx: TRttiContext;
@@ -66,7 +66,8 @@ var
   instanceType: TRttiInstanceType;
 begin
   ctx := TRttiContext.Create;
-  rType := ctx.GetType(TypeInfo(T));
+  //  rType := ctx.GetType(TypeInfo(T));
+  rType := ctx.GetType(T);
   AMethCreate := rType.GetMethod('Create');
 
   if Assigned(AMethCreate) and rType.IsInstance then
@@ -76,6 +77,9 @@ begin
     AValue := AMethCreate.Invoke(instanceType.MetaclassType, []);// create parameters
 
     Result := T(AValue.AsObject);
+  end
+  else begin
+    Result := nil;
   end;
 end;
 
@@ -123,7 +127,7 @@ end;
 procedure TPool<T>.unRegisterPoolUser(User: TObject);
 begin
   if (fPoolUsers = nil) then
-    Exit;
+    exit;
 
   fPoolUsers.Remove(User);
   if fPoolUsers.Count = 0 then begin
