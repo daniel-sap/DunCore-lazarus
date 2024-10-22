@@ -3,20 +3,18 @@ unit Pool;
 interface
 
 uses
-  LinkedList, LinkedListNode, Generics.Collections, Classes;
+  SLinkedList, Generics.Collections, Classes;
 
 type
 
-  TPool<T: class> = class(TLinkedList<T>)
+  TPool<T: class> = class(TSLinkedList<T>)
   private
-    nodes: TList<TLinkedListItem<T>>;
     fBeforePush: TNotifyEvent;
     fPoolUsers: TList<TObject>;
-    procedure doBeforePush(Item: T);
   protected
+    procedure doBeforePush(Item: T); virtual;
   public
     constructor Create(); override;
-    destructor Destroy(); override;
     function getOne(): T;
     procedure returnToPool(item: T);
     function createInstance: T; virtual;
@@ -38,16 +36,8 @@ uses
 constructor TPool<T>.Create;
 begin
   inherited;
-  nodes := TList<(TLinkedListItem<T>)>.Create();
+  OwnsItems := true;
   fBeforePush := nil;
-end;
-
-destructor TPool<T>.Destroy;
-begin
-  FreeAllData();
-
-  FreeAndNil(nodes);
-  inherited;
 end;
 
 procedure TPool<T>.doBeforePush(Item: T);
@@ -84,35 +74,19 @@ begin
 end;
 
 function TPool<T>.getOne: T;
-var
-  node: TLinkedListItem<T>;
 begin
   if First = nil then begin
     Result := createInstance();
     exit;
   end;
 
-  node := extractLast();
-  Result := node.Data;
-
-  nodes.Add(node);
+  Result := extractFirst();
 end;
 
 procedure TPool<T>.returnToPool(item: T);
-var
-  node: TLinkedListItem<T>;
 begin
   doBeforePush(item);
-  if (nodes.Count = 0) then begin
-    node := TLinkedListItem<T>.Create();
-  end
-  else begin
-    node := nodes.First;
-    nodes.Extract(nodes.First);
-  end;
-
-  node.Data := item;
-  addNode(node);
+  add(item);
 end;
 
 procedure TPool<T>.registerPoolUser(User: TObject);
