@@ -31,7 +31,7 @@ type
     procedure clearProp(aName: string);
     procedure subscribeProp(aName: String; observer: IObserver);
     procedure unSubscribeProp(aName: String; observer: IObserver);
-
+  public
     property Properties: TDictionary<String, TObject> read fProperties;
     property FreeList: TList<TObject> read fFreeList;
   end;
