@@ -7,6 +7,8 @@ uses
 
 type
 
+  { TLinkedList }
+
   TLinkedList<T: class> = class
   private
     fFirst: TLinkedListItem<T>;
@@ -46,14 +48,15 @@ type
 
     function findNode(item: T): TLinkedListItem<T>;
     function isEmpty(): Boolean;
-    procedure FreeAll();
-    procedure FreeAllData();
+    procedure freeAll();
+    procedure freeAllData();
+    procedure freeAllNodes();
 
     procedure ConnectFirstAndLast();
     function getCountMax(aMax: Integer): Integer;
     function getCountNextMaxFromNode(aNode: TLinkedListItem<T>; aMax: Integer): Integer;
     function getCountPrevMaxFromNode(aNode: TLinkedListItem<T>; aMax: Integer): Integer;
-
+  public
     property First: TLinkedListItem<T> read fFirst write fFirst;
     property Last: TLinkedListItem<T> read fLast;
     property Count:Integer read getCount;
@@ -290,7 +293,7 @@ begin
   First := NewNode;
 end;
 
-procedure TLinkedList<T>.FreeAll;
+procedure TLinkedList<T>.freeAll;
 var
   node, nextNode: TLinkedListItem<T>;
 begin
@@ -310,7 +313,7 @@ begin
   end;
 end;
 
-procedure TLinkedList<T>.FreeAllData;
+procedure TLinkedList<T>.freeAllData;
 var
   node: TLinkedListItem<T>;
 begin
@@ -325,6 +328,27 @@ begin
     TObject(node.Data).Free;
     node := node.Next;
   end;
+end;
+
+// Frees all nodes without freeing the data in the node.
+// Somewhere else will be freed, the list is not the owner of the data
+procedure TLinkedList<T>.freeAllNodes();
+var
+  node, nextNode: TLinkedListItem<T>;
+begin
+  if (First = nil) then
+    exit;
+
+  if (First.Prev <> nil) then
+    First.Prev.Next := nil;
+
+  node := First;
+  while (node <> nil) do begin
+    nextNode := node.Next;
+    node.Free;
+    node := nextNode;
+  end;
+  First := nil;
 end;
 
 function TLinkedList<T>.getCount: Integer;

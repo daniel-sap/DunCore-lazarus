@@ -12,10 +12,13 @@ type
   TDLinkedList<T: TObject> = class(TSLinkedList<T>)
   public
     procedure add(item: T); override;
+    procedure append(item: T); override;
     procedure addAfter(item: T; prev: T); override;
+    procedure addBefore(item: T; aNewItem: T); virtual;
 
     procedure extract(item: T);
-    function extractAfter(aNode: T): T; override;
+    function extractOneAfter(aNode: T): T; override;
+    function extractAllAfter(aNode: T): T; override;
     function extractFirst(): T; override;
 
     function getPrev(item: T): T;
@@ -34,12 +37,28 @@ begin
 
   if not Assigned(First) then begin
     First := item;
+    Last := item;
     exit;
   end;
 
   setNext(item, First);
   setPrev(First, item);
   First := item;
+end;
+
+procedure TDLinkedList<T>.append(item: T);
+begin
+  if (first = nil) then begin
+    first := item;
+    last := item;
+    setNext(item, nil);
+    setPrev(item, nil);
+    exit;
+  end;
+
+  setNext(last, item);
+  setPrev(item, last);
+  last := item;
 end;
 
 procedure TDLinkedList<T>.addAfter(item: T; prev: T);
@@ -60,6 +79,23 @@ begin
     setPrev(vNext, item);
 end;
 
+procedure TDLinkedList<T>.addBefore(item: T; aNewItem: T);
+var
+  prevItem: T;
+begin
+  if item = First then begin
+    add(aNewItem);
+    exit;
+  end;
+
+  prevItem := getPrev(item);
+
+  setNext(prevItem, aNewItem);
+  setPrev(aNewItem, prevItem);
+  setNext(aNewItem, item);
+  setPrev(item, aNewItem);
+end;
+
 procedure TDLinkedList<T>.extract(item: T);
 begin
   if isEmpty() then
@@ -78,9 +114,14 @@ begin
   end;
 end;
 
-function TDLinkedList<T>.extractAfter(aNode: T): T;
+function TDLinkedList<T>.extractOneAfter(aNode: T): T;
 begin
-  Result := inherited extractAfter(aNode);
+  Result := inherited extractOneAfter(aNode);
+end;
+
+function TDLinkedList<T>.extractAllAfter(aNode: T): T;
+begin
+  Result := inherited extractAllAfter(aNode);
 end;
 
 function TDLinkedList<T>.extractFirst: T;
