@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectSession>
+    <PathDelim Value="\"/>
+    <Version Value="12"/>
+    <BuildModes Active="Default"/>
+    <Units>
+      <Unit>
+        <Filename Value="DSCoreTest.lpr"/>
+        <IsPartOfProject Value="True"/>
+        <CursorPos X="43" Y="6"/>
+        <UsageCount Value="27"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="slinkedlisttest.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="SLinkedListTest"/>
+        <IsVisibleTab Value="True"/>
+        <EditorIndex Value="1"/>
+        <TopLine Value="41"/>
+        <CursorPos Y="76"/>
+        <UsageCount Value="27"/>
+        <Bookmarks Count="2">
+          <Item0 X="3" Y="137" ID="2"/>
+          <Item1 X="15" Y="33" ID="1"/>
+        </Bookmarks>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="pooltest.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="PoolTest"/>
+        <EditorIndex Value="6"/>
+        <TopLine Value="43"/>
+        <CursorPos X="3" Y="56"/>
+        <UsageCount Value="26"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <UnitName Value="SLinkedList"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="121"/>
+        <CursorPos Y="130"/>
+        <UsageCount Value="13"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="Delphi"/>
+      </Unit>
+      <Unit>
+        <Filename Value="..\..\..\ComponentsExt\fptest\src\TestFramework.pas"/>
+        <EditorIndex Value="4"/>
+        <TopLine Value="2194"/>
+        <CursorPos Y="2240"/>
+        <UsageCount Value="13"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="..\Source\DataPool\DataPool.pas"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="20"/>
+        <UsageCount Value="10"/>
+        <DefaultSyntaxHighlighter Value="Delphi"/>
+      </Unit>
+      <Unit>
+        <Filename Value="..\Source\Collections\Pool.pas"/>
+        <EditorIndex Value="5"/>
+        <TopLine Value="54"/>
+        <CursorPos X="43" Y="82"/>
+        <UsageCount Value="13"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="Delphi"/>
+      </Unit>
+      <Unit>
+        <Filename Value="..\..\..\ComponentsExt\fptest\src\FPCUnitCompatibleInterface.inc"/>
+        <EditorIndex Value="3"/>
+        <TopLine Value="143"/>
+        <CursorPos Y="162"/>
+        <UsageCount Value="13"/>
+        <Loaded Value="True"/>
+      </Unit>
+    </Units>
+    <JumpHistory HistoryIndex="29">
+      <Position>
+        <Filename Value="..\Source\Collections\Pool.pas"/>
+        <Caret Line="17" Column="15"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="17" Column="6"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="98" TopLine="96"/>
+      </Position>
+      <Position>
+        <Filename Value="pooltest.pas"/>
+        <Caret Line="56" TopLine="37"/>
+      </Position>
+      <Position>
+        <Filename Value="pooltest.pas"/>
+        <Caret Line="73" TopLine="37"/>
+      </Position>
+      <Position>
+        <Filename Value="pooltest.pas"/>
+        <Caret Line="77" TopLine="43"/>
+      </Position>
+      <Position>
+        <Filename Value="pooltest.pas"/>
+        <Caret Line="73" TopLine="43"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="101" Column="15" TopLine="96"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="17" Column="16"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="102" TopLine="96"/>
+      </Position>
+      <Position>
+        <Filename Value="pooltest.pas"/>
+        <Caret Line="56" TopLine="43"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="97" TopLine="89"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="139" TopLine="106"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="142" TopLine="106"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="143" TopLine="106"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="144" TopLine="106"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="145" TopLine="106"/>
+      </Position>
+      <Position>
+        <Filename Value="pooltest.pas"/>
+        <Caret Line="56" Column="3" TopLine="43"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="44" Column="42" TopLine="30"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="52" Column="22" TopLine="30"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="64" Column="49" TopLine="30"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="126" TopLine="99"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="6" Column="11"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="15"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="46" Column="3" TopLine="22"/>
+      </Position>
+      <Position>
+        <Filename Value="slinkedlisttest.pas"/>
+        <Caret Line="33" Column="36" TopLine="2"/>
+      </Position>
+      <Position>
+        <Filename Value="..\Source\Collections\slinkedlist.pas"/>
+        <Caret Line="32" Column="19" TopLine="25"/>
+      </Position>
+      <Position>
+        <Filename Value="slinkedlisttest.pas"/>
+        <Caret Line="120" Column="3" TopLine="93"/>
+      </Position>
+      <Position>
+        <Filename Value="slinkedlisttest.pas"/>
+        <Caret Line="33" Column="28" TopLine="33"/>
+      </Position>
+      <Position>
+        <Filename Value="slinkedlisttest.pas"/>
+        <Caret Line="99" Column="81" TopLine="77"/>
+      </Position>
+    </JumpHistory>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes ActiveMode=""/>
+    </RunParams>
+  </ProjectSession>
+</CONFIG>
