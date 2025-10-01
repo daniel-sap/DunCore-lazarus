@@ -54,6 +54,7 @@ type
 
     procedure ConnectFirstAndLast();
     function getCountMax(aMax: Integer): Integer;
+    function isCountEqual(aCount: Integer): Boolean;
     function getCountNextMaxFromNode(aNode: TLinkedListItem<T>; aMax: Integer): Integer;
     function getCountPrevMaxFromNode(aNode: TLinkedListItem<T>; aMax: Integer): Integer;
   public
@@ -411,6 +412,11 @@ begin
   end;
 end;
 
+function TLinkedList<T>.isCountEqual(aCount: Integer): Boolean;
+begin
+  Result := getCountMax(aCount + 1) = aCount;
+end;
+
 function TLinkedList<T>.getCountNextMaxFromNode(aNode: TLinkedListItem<T>; aMax: Integer): Integer;
 begin
   Result := 0;
@@ -545,13 +551,13 @@ begin
   fLast := aNode;
 end;
 
-procedure TLinkedList<T>.removeAfter(aNode, ToNode: TLinkedListItem<T>);
+procedure TLinkedList<T>.removeAfter(aNode: TLinkedListItem<T>; ToNode: TLinkedListItem<T>);
 begin
   aNode.Next := toNode;
   toNode.Prev := aNode;
 end;
 
-procedure TLinkedList<T>.removeBefore(aNode, ToNode: TLinkedListItem<T>);
+procedure TLinkedList<T>.removeBefore(aNode: TLinkedListItem<T>; ToNode: TLinkedListItem<T>);
 begin
   aNode.Prev := toNode;
   toNode.Next := aNode;
