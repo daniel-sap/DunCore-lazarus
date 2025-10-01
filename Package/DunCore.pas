@@ -2,7 +2,7 @@
   This source is only used to compile and install the package.
  }
 
-unit DSCore;
+unit DunCore;
 
 {$warn 5023 off : no warning about unused units}
 interface
@@ -21,7 +21,8 @@ uses
   SingleLinkedList2ConquerSort, Sort, DSBoolean, DSDate, DSDouble, DSType, 
   IntegerType, InterfaceObject, StringType, BitOperator, Cyrillic, IniHelper, 
   uValueConverter, SingleLinkedListN, StateMachine, MdTokens, Pool, 
-  SLinkedList, DLinkedList, DoubleLinkedListItem, DataPool, LazarusPackageIntf;
+  SLinkedList, DLinkedList, DoubleLinkedListItem, DataPool, DSFileUtils, 
+  LazarusPackageIntf;
 
 implementation
 
@@ -30,5 +31,5 @@ begin
 end;
 
 initialization
-  RegisterPackage('DSCore', @Register);
+  RegisterPackage('DunCore', @Register);
 end.

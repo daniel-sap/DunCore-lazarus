@@ -2,14 +2,14 @@
 <CONFIG>
   <Package Version="5">
     <PathDelim Value="\"/>
-    <Name Value="DSCore"/>
+    <Name Value="DunCore"/>
     <Type Value="RunAndDesignTime"/>
     <CompilerOptions>
       <Version Value="11"/>
       <PathDelim Value="\"/>
       <SearchPaths>
         <IncludeFiles Value="..\Source\Model;..\Source\Strings"/>
-        <OtherUnitFiles Value="..\Source\Binding;..\Source\Binding\VclControlBinding;..\Source\CBL;..\Source\Collections;..\Source\Graph;..\Source\Model;..\Source\Model\Logic;..\Source\Observer;..\Source\Sort;..\Source\StateMachine;..\Source\type;..\Source\Utils;..\Source\ValueConverter;..\Source\Strings;..\Source\DataPool"/>
+        <OtherUnitFiles Value="..\Source\Binding;..\Source\Binding\VclControlBinding;..\Source\CBL;..\Source\Collections;..\Source\Graph;..\Source\Model;..\Source\Model\Logic;..\Source\Observer;..\Source\Sort;..\Source\StateMachine;..\Source\type;..\Source\Utils;..\Source\ValueConverter;..\Source\Strings;..\Source\DataPool;..\Source\File"/>
         <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
       </SearchPaths>
       <Parsing>
@@ -18,7 +18,7 @@
         </SyntaxOptions>
       </Parsing>
     </CompilerOptions>
-    <Files Count="59">
+    <Files Count="60">
       <Item1>
         <Filename Value="..\Source\CBL\AreaLogic.pas"/>
         <UnitName Value="AreaLogic"/>
@@ -255,6 +255,10 @@
         <Filename Value="..\Source\DataPool\DataPool.pas"/>
         <UnitName Value="DataPool"/>
       </Item59>
+      <Item60>
+        <Filename Value="..\Source\File\DSFileUtils.pas"/>
+        <UnitName Value="DSFileUtils"/>
+      </Item60>
     </Files>
     <CompatibilityMode Value="True"/>
     <RequiredPkgs Count="1">
