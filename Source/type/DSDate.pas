@@ -7,37 +7,37 @@ uses
 
 type
 
-  TDSDate = class(TDSType)
+  TDunDate = class(TDunType)
   private
     fValue: TDateTime;
     procedure setValue(const Value: TDateTime);
   public
     constructor Create(aValue: TDateTime); reintroduce; virtual;
     function asVariant: Variant; override;
-    function clone: TDSType; override;
+    function clone: TDunType; override;
     property Value: TDateTime read fValue write setValue;
   end;
 
 implementation
 
-constructor TDSDate.Create(aValue: TDateTime);
+constructor TDunDate.Create(aValue: TDateTime);
 begin
   inherited Create();
   fValue := aValue;
 end;
 
-procedure TDSDate.setValue(const Value: TDateTime);
+procedure TDunDate.setValue(const Value: TDateTime);
 begin
   fValue := Value;
   NotifyAllChangeListeners();
 end;
 
-function TDSDate.clone: TDSType;
+function TDunDate.clone: TDunType;
 begin
-  Result := TDSDate.Create(Value);
+  Result := TDunDate.Create(Value);
 end;
 
-function TDSDate.asVariant: Variant;
+function TDunDate.asVariant: Variant;
 begin
   Result := Value;
 end;

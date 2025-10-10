@@ -26,7 +26,7 @@ type
     procedure setValue(aName: string; aValue: TObject); overload;
     procedure setValue(aName: string; aString: string); overload;
     procedure setValue(aName: string; aValue: Integer); overload;
-    function setValue(aName: string; aValue: Double): TDsDouble; overload;
+    function setValue(aName: string; aValue: Double): TDunDouble; overload;
     procedure setValue(aName: string; aValue: Boolean); overload;
     procedure clearProp(aName: string);
     procedure subscribeProp(aName: String; observer: IObserver);
@@ -80,7 +80,7 @@ var
 begin
   value := getValue(aName);
   if value <> nil then
-    Result := TDSBoolean(value).Value
+    Result := TDunBoolean(value).Value
   else
     Result := aDefault;
 end;
@@ -101,7 +101,7 @@ var
 begin
   value := getValue(aName);
   if value <> nil then
-    Result := TDSDouble(value).Value
+    Result := TDunDouble(value).Value
   else
     Result := aDefault;
 end;
@@ -112,7 +112,7 @@ var
 begin
   value := getValue(aName);
   if value <> nil then
-    Result := TDSInteger(value).Value
+    Result := TDunInteger(value).Value
   else
     Result := aDefault;
 end;
@@ -128,7 +128,7 @@ var
 begin
   value := getValue(aName);
   if value <> nil then
-    Result := TDSString(value).Value
+    Result := TDunString(value).Value
   else
     Result := '';
 end;
@@ -145,17 +145,17 @@ end;
 
 procedure TPropertyObject.setValue(aName, aString: string);
 var
-  stringProp: TDSString;
+  stringProp: TDunString;
   value: TObject;
 begin
   value := getValue(aName);
   if value = nil then begin
-    stringProp := TDSString.Create(aString);
+    stringProp := TDunString.Create(aString);
     setValue(aName, stringProp);
   end
   else begin
-    if value is TDSString then begin
-      TDSString(value).Value := aString;
+    if value is TDunString then begin
+      TDunString(value).Value := aString;
     end
     else begin
       // problem
@@ -165,25 +165,25 @@ end;
 
 procedure TPropertyObject.setValue(aName: string; aValue: Integer);
 var
-  prop: TDSInteger;
+  prop: TDunInteger;
   value: TObject;
 begin
   value := getValue(aName);
   if value = nil then begin
-    prop := TDSInteger.Create(aValue);
+    prop := TDunInteger.Create(aValue);
     setValue(aName, prop);
   end
   else begin
-    if value is TDSInteger then begin
-      TDSInteger(value).Value := aValue;
+    if value is TDunInteger then begin
+      TDunInteger(value).Value := aValue;
     end
     else
-    if value is TDSDouble then begin
-      TDSDouble(value).Value := aValue;
+    if value is TDunDouble then begin
+      TDunDouble(value).Value := aValue;
     end
     else
-    if value is TDSString then begin
-      TDSString(value).Value := IntToStr(aValue);
+    if value is TDunString then begin
+      TDunString(value).Value := IntToStr(aValue);
     end
     else begin
       // problem
@@ -191,18 +191,18 @@ begin
   end;
 end;
 
-function TPropertyObject.setValue(aName: string; aValue: Double): TDsDouble;
+function TPropertyObject.setValue(aName: string; aValue: Double): TDunDouble;
 var
   value: TObject;
 begin
   value := getValue(aName);
   if value = nil then begin
-    Result := TDSDouble.Create(aValue);
+    Result := TDunDouble.Create(aValue);
     setValue(aName, Result);
   end
   else begin
-    if value is TDSDouble then begin
-      Result := TDSDouble(value);
+    if value is TDunDouble then begin
+      Result := TDunDouble(value);
       Result.Value := aValue;
     end
     else begin
@@ -213,12 +213,12 @@ end;
 
 procedure TPropertyObject.setValue(aName: string; aValue: Boolean);
 var
-  prop: TDSBoolean;
+  prop: TDunBoolean;
   value: TObject;
 begin
   value := getValue(aName);
   if value = nil then begin
-    prop := TDSBoolean.Create(aValue);
+    prop := TDunBoolean.Create(aValue);
     prop.ChangeData := TSubjectChangeData.Create;
     prop.ChangeData.NewValue := Self;
     prop.ChangeData.Subject := prop;
@@ -226,8 +226,8 @@ begin
     setValue(aName, prop);
   end
   else begin
-    if value is TDSBoolean then begin
-      TDSBoolean(value).Value := aValue;
+    if value is TDunBoolean then begin
+      TDunBoolean(value).Value := aValue;
     end
     else begin
       // problem
@@ -240,9 +240,9 @@ var
   value: TObject;
 begin
   value := getValue(aName);
-  if not (value is TDSType) then
+  if not (value is TDunType) then
     Exit;
-  TDSType(value).subscribe(observer);
+  TDunType(value).subscribe(observer);
 end;
 
 procedure TPropertyObject.unSubscribeProp(aName: String; observer: IObserver);
@@ -250,9 +250,9 @@ var
   value: TObject;
 begin
   value := getValue(aName);
-  if not (value is TDSType) then
+  if not (value is TDunType) then
     Exit;
-  TDSType(value).unSubscribe(observer);
+  TDunType(value).unSubscribe(observer);
 
 end;
 

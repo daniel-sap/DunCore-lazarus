@@ -27,10 +27,10 @@ procedure TIntegerClassComparator.Compare(Value1, Value2: TObject);
 begin
   count := count + 1;
 
-  if (TDSInteger(Value1).Value < TDSInteger(Value2).Value) then
+  if (TDunInteger(Value1).Value < TDunInteger(Value2).Value) then
     Result := fSmallerValue
   else
-  if (TDSInteger(Value1).Value > TDSInteger(Value2).Value) then
+  if (TDunInteger(Value1).Value > TDunInteger(Value2).Value) then
     Result := fGreaterValue
   else
     Result := fEqualValue;

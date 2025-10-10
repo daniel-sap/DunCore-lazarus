@@ -21,14 +21,14 @@ class procedure TDuplicatePropertyObject.execute(aSource, aDestination, aTemplat
 var
   key: String;
   value: TObject;
-  dsObject: TDSType;
+  dsObject: TDunType;
 begin
   for key in aSource.Properties.Keys do
   begin
     value := aSource.Properties.Items[key];
-    if not (value is TDSType) then
+    if not (value is TDunType) then
       Continue;
-    dsObject := TDSType(value).Clone;
+    dsObject := TDunType(value).Clone;
     aDestination.setValue(key, dsObject);
   end;
 

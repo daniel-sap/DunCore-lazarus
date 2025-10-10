@@ -7,37 +7,37 @@ uses
 
 type
 
-  TDSDouble = class(TDSType)
+  TDunDouble = class(TDunType)
   private
     fValue: Double;
     procedure setValue(const Value: Double);
   public
     constructor Create(aValue: Double); reintroduce; virtual;
     function asVariant: Variant; override;
-    function clone: TDSType; override;
+    function clone: TDunType; override;
     property Value: Double read fValue write setValue;
   end;
 
 implementation
 
-constructor TDSDouble.Create(aValue: Double);
+constructor TDunDouble.Create(aValue: Double);
 begin
   inherited Create();
   fValue := aValue;
 end;
 
-procedure TDSDouble.setValue(const Value: Double);
+procedure TDunDouble.setValue(const Value: Double);
 begin
   fValue := Value;
   NotifyAllChangeListeners();
 end;
 
-function TDSDouble.clone: TDSType;
+function TDunDouble.clone: TDunType;
 begin
-  Result := TDSDouble.Create(Value);
+  Result := TDunDouble.Create(Value);
 end;
 
-function TDSDouble.asVariant: Variant;
+function TDunDouble.asVariant: Variant;
 begin
   Result := Value;
 end;

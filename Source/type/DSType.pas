@@ -10,7 +10,7 @@ type
     procedure changed();
   end;
 
-  TDSType = class(TSubjectObject, ISubject)
+  TDunType = class(TSubjectObject, ISubject)
   private
     fChangeListeners: TList<IChangeListener>;
   public
@@ -18,7 +18,7 @@ type
     constructor Create(); override;
     destructor Destroy(); override;
     function asVariant: Variant; virtual;
-    function clone: TDSType; virtual;
+    function clone: TDunType; virtual;
     procedure addChangeListener(aListener: IChangeListener);
     procedure NotifyAllChangeListeners;
   end;
@@ -28,19 +28,19 @@ implementation
 uses
   SysUtils, Variants;
 
-constructor TDSType.Create;
+constructor TDunType.Create;
 begin
   inherited;
   fChangeListeners := TList<IChangeListener>.Create();
 end;
 
-destructor TDSType.Destroy;
+destructor TDunType.Destroy;
 begin
   FreeAndNil(fChangeListeners);
   inherited;
 end;
 
-procedure TDSType.NotifyAllChangeListeners;
+procedure TDunType.NotifyAllChangeListeners;
 var
   changeListener: IChangeListener;
 begin
@@ -49,17 +49,17 @@ begin
   end;
 end;
 
-procedure TDSType.addChangeListener(aListener: IChangeListener);
+procedure TDunType.addChangeListener(aListener: IChangeListener);
 begin
   fChangeListeners.Add(aListener);
 end;
 
-function TDSType.asVariant: Variant;
+function TDunType.asVariant: Variant;
 begin
   Result := Null;
 end;
 
-function TDSType.clone: TDSType;
+function TDunType.clone: TDunType;
 begin
   Result := nil;
 end;

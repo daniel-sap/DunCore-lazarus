@@ -7,26 +7,26 @@ uses
 
 type
 
-  TDSString = class(TDSType)
+  TDunString = class(TDunType)
   private
     fValue: String;
     procedure setValue(const Value: String);
   public
     constructor Create(aValue: String); reintroduce; virtual;
     function asVariant: Variant; override;
-    function clone: TDSType; override;
+    function clone: TDunType; override;
     property Value: String read fValue write setValue;
   end;
 
 implementation
 
-constructor TDSString.Create(aValue: String);
+constructor TDunString.Create(aValue: String);
 begin
   inherited Create();
   fValue := aValue;
 end;
 
-procedure TDSString.setValue(const Value: String);
+procedure TDunString.setValue(const Value: String);
 begin
   if Value <> fValue then begin
     fValue := Value;
@@ -35,14 +35,14 @@ begin
   end;
 end;
 
-function TDSString.asVariant: Variant;
+function TDunString.asVariant: Variant;
 begin
   Result := Value;
 end;
 
-function TDSString.clone: TDSType;
+function TDunString.clone: TDunType;
 begin
-  Result := TDSString.Create(Value);
+  Result := TDunString.Create(Value);
 end;
 
 end.

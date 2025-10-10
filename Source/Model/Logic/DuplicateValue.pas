@@ -9,14 +9,14 @@ type
 
   TDuplicateValue = class(TLogic, IChangeListener)
   private
-    fValue1: TDSType;
-    procedure setValue1(const Value: TDSType);
+    fValue1: TDunType;
+    procedure setValue1(const Value: TDunType);
   public
-    Destination: TDSType;
+    Destination: TDunType;
     roundDigits: Integer;
     constructor Create(); virtual;
     procedure changed();
-    property Value1: TDSType read fValue1 write setValue1;
+    property Value1: TDunType read fValue1 write setValue1;
   end;
 
 implementation
@@ -29,7 +29,7 @@ begin
   roundDigits := -1;
 end;
 
-procedure TDuplicateValue.setValue1(const Value: TDSType);
+procedure TDuplicateValue.setValue1(const Value: TDunType);
 begin
   fValue1 := Value;
   if (fValue1 <> nil) then
@@ -42,20 +42,20 @@ procedure TDuplicateValue.changed;
 var
   val1, val2: double;
 begin
-  if (Value1 is TDSInteger) then begin
-    val1 := TDSInteger(Value1).Value;
+  if (Value1 is TDunInteger) then begin
+    val1 := TDunInteger(Value1).Value;
   end
   else
-    val1 := TDSDouble(Value1).Value;
+    val1 := TDunDouble(Value1).Value;
 
-  if (Destination is TDSInteger) then begin
-    TDSInteger(Destination).Value := Round(val1);
+  if (Destination is TDunInteger) then begin
+    TDunInteger(Destination).Value := Round(val1);
   end
   else begin
     if roundDigits >= 0 then
-      TDSDouble(Destination).Value := RoundTo(val1, roundDigits)
+      TDunDouble(Destination).Value := RoundTo(val1, roundDigits)
     else
-      TDSDouble(Destination).Value := val1;
+      TDunDouble(Destination).Value := val1;
   end;
 end;
 

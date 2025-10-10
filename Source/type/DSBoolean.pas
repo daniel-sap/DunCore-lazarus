@@ -7,26 +7,26 @@ uses
 
 type
 
-  TDSBoolean = class(TDSType)
+  TDunBoolean = class(TDunType)
   private
     fValue: Boolean;
     procedure setValue(const Value: Boolean);
   public
     constructor Create(aValue: Boolean); reintroduce; virtual;
     function asVariant: Variant; override;
-    function clone: TDSType; override;
+    function clone: TDunType; override;
     property Value: Boolean read fValue write setValue;
   end;
 
 implementation
 
-constructor TDSBoolean.Create(aValue: Boolean);
+constructor TDunBoolean.Create(aValue: Boolean);
 begin
   inherited Create();
   fValue := aValue;
 end;
 
-procedure TDSBoolean.setValue(const Value: Boolean);
+procedure TDunBoolean.setValue(const Value: Boolean);
 begin
   if Value <> fValue then begin
     fValue := Value;
@@ -35,12 +35,12 @@ begin
   end;
 end;
 
-function TDSBoolean.clone: TDSType;
+function TDunBoolean.clone: TDunType;
 begin
-  Result := TDSBoolean.Create(Value);
+  Result := TDunBoolean.Create(Value);
 end;
 
-function TDSBoolean.asVariant: Variant;
+function TDunBoolean.asVariant: Variant;
 begin
   Result := Value;
 end;

@@ -9,17 +9,17 @@ type
 
   TSumTwoValues = class(TLogic, IChangeListener)
   private
-    fValue2: TDStype;
-    fValue1: TDSType;
-    procedure setValue1(const Value: TDSType);
-    procedure setValue2(const Value: TDStype);
+    fValue2: TDuntype;
+    fValue1: TDunType;
+    procedure setValue1(const Value: TDunType);
+    procedure setValue2(const Value: TDuntype);
   public
-    Destination: TDSType;
+    Destination: TDunType;
     roundDigits: Integer;
     constructor Create(); virtual;
     procedure changed();
-    property Value1: TDSType read fValue1 write setValue1;
-    property Value2: TDStype read fValue2 write setValue2;
+    property Value1: TDunType read fValue1 write setValue1;
+    property Value2: TDuntype read fValue2 write setValue2;
   end;
 
 implementation
@@ -32,7 +32,7 @@ begin
   roundDigits := -1;
 end;
 
-procedure TSumTwoValues.setValue1(const Value: TDSType);
+procedure TSumTwoValues.setValue1(const Value: TDunType);
 begin
   fValue1 := Value;
   if (fValue1 <> nil) then
@@ -41,7 +41,7 @@ begin
   end;
 end;
 
-procedure TSumTwoValues.setValue2(const Value: TDStype);
+procedure TSumTwoValues.setValue2(const Value: TDuntype);
 begin
   fValue2 := Value;
   if (fValue2 <> nil) then
@@ -54,26 +54,26 @@ procedure TSumTwoValues.changed;
 var
   val1, val2: double;
 begin
-  if (Value1 is TDSInteger) then begin
-    val1 := TDSInteger(Value1).Value;
+  if (Value1 is TDunInteger) then begin
+    val1 := TDunInteger(Value1).Value;
   end
   else
-    val1 := TDSDouble(Value1).Value;
+    val1 := TDunDouble(Value1).Value;
 
-  if (Value2 is TDSInteger) then begin
-    val2 := TDSInteger(Value2).Value;
+  if (Value2 is TDunInteger) then begin
+    val2 := TDunInteger(Value2).Value;
   end
   else
-    val2 := TDSDouble(Value2).Value;
+    val2 := TDunDouble(Value2).Value;
 
-  if (Destination is TDSInteger) then begin
-    TDSInteger(Destination).Value := Round(val1 + val2);
+  if (Destination is TDunInteger) then begin
+    TDunInteger(Destination).Value := Round(val1 + val2);
   end
   else begin
     if roundDigits >= 0 then
-      TDSDouble(Destination).Value := RoundTo(val1 + val2, roundDigits)
+      TDunDouble(Destination).Value := RoundTo(val1 + val2, roundDigits)
     else
-      TDSDouble(Destination).Value := val1 + val2;
+      TDunDouble(Destination).Value := val1 + val2;
   end;
 end;
 
