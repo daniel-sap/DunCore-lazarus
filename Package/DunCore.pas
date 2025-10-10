@@ -22,7 +22,7 @@ uses
   IntegerType, InterfaceObject, StringType, BitOperator, Cyrillic, IniHelper, 
   uValueConverter, SingleLinkedListN, StateMachine, MdTokens, Pool, 
   SLinkedList, DLinkedList, DoubleLinkedListItem, DataPool, DSFileUtils, 
-  LazarusPackageIntf;
+  DunStreamReader, DunStreamWriter, LazarusPackageIntf;
 
 implementation
 

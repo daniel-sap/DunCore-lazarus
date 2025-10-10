@@ -9,7 +9,7 @@
       <PathDelim Value="\"/>
       <SearchPaths>
         <IncludeFiles Value="..\Source\Model;..\Source\Strings"/>
-        <OtherUnitFiles Value="..\Source\Binding;..\Source\Binding\VclControlBinding;..\Source\CBL;..\Source\Collections;..\Source\Graph;..\Source\Model;..\Source\Model\Logic;..\Source\Observer;..\Source\Sort;..\Source\StateMachine;..\Source\type;..\Source\Utils;..\Source\ValueConverter;..\Source\Strings;..\Source\DataPool;..\Source\File"/>
+        <OtherUnitFiles Value="..\Source\Binding;..\Source\Binding\VclControlBinding;..\Source\CBL;..\Source\Collections;..\Source\Graph;..\Source\Model;..\Source\Model\Logic;..\Source\Observer;..\Source\Sort;..\Source\StateMachine;..\Source\type;..\Source\Utils;..\Source\ValueConverter;..\Source\Strings;..\Source\DataPool;..\Source\File;..\Source\Streams"/>
         <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
       </SearchPaths>
       <Parsing>
@@ -18,7 +18,7 @@
         </SyntaxOptions>
       </Parsing>
     </CompilerOptions>
-    <Files Count="60">
+    <Files Count="62">
       <Item1>
         <Filename Value="..\Source\CBL\AreaLogic.pas"/>
         <UnitName Value="AreaLogic"/>
@@ -259,6 +259,14 @@
         <Filename Value="..\Source\File\DSFileUtils.pas"/>
         <UnitName Value="DSFileUtils"/>
       </Item60>
+      <Item61>
+        <Filename Value="..\Source\Streams\DunStreamReader.pas"/>
+        <UnitName Value="DunStreamReader"/>
+      </Item61>
+      <Item62>
+        <Filename Value="..\Source\Streams\DunStreamWriter.pas"/>
+        <UnitName Value="DunStreamWriter"/>
+      </Item62>
     </Files>
     <CompatibilityMode Value="True"/>
     <RequiredPkgs Count="1">
